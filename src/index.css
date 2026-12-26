@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #060b14;
+  --color-navy-900: #0a1322;
+  --color-navy-800: #111d33;
+  --color-navy-700: #1a2942;
+
+  --color-cyan-400: #00e5ff;
+  --color-cyan-500: #00d8ff;
+  --color-teal-600: #00839e;
+  --color-teal-700: #00667d;
+
+  --color-surface-light: #f4f7fa;
+  --color-border-light: #e2e8f0;
+
+  /* Editorial function-matrix design tokens */
+  --font-display: "Instrument Sans", "Geist", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-headline: "Instrument Sans", "Geist", sans-serif;
+  --font-title: "Instrument Sans", "Geist", sans-serif;
+  --font-body: "Instrument Sans", "Geist", sans-serif;
+  --font-label: "Instrument Sans", "Geist", sans-serif;
+  --font-code: "Spline Sans Mono", "Geist Mono", monospace;
+
+  --color-primary: #172921;
+  --color-on-primary: #ffffff;
+  --color-secondary: #445fe7;
+  --color-on-secondary: #ffffff;
+  --color-surface: #fefefe;
+  --color-on-surface: #172921;
+  --color-surface-subtle: #f6f7f5;
+  --color-on-surface-subtle: #172921;
+  --color-surface-muted: #edf2ed;
+  --color-on-surface-muted: #171d1a;
+  --color-outline: #dee4df;
+  --color-outline-strong: #172921;
+  --color-ink-muted: #5a605c;
+  --color-ink-faint: #8c928e;
+
+  --color-success: #00894f;
+  --color-on-success: #060606;
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  --color-dot-ops: #445fe7;
+  --color-dot-prod: #00b86c;
+  --color-dot-sales: #e0b808;
+  --color-dot-finance: #de2567;
+  --color-dot-support: #d53811;
+
+  --color-tint-ops: #eef1fd;
+  --color-on-tint-ops: #172921;
+  --color-tint-prod: #e6f8f0;
+  --color-on-tint-prod: #172921;
+  --color-tint-sales: #fef8e1;
+  --color-on-tint-sales: #172921;
+  --color-tint-finance: #fce9f0;
+  --color-on-tint-finance: #172921;
+  --color-tint-support: #fbece8;
+  --color-on-tint-support: #172921;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 32px;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -1.2px;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
+  --text-display-lg-mobile--font-weight: 600;
+  --text-serif-accent: 52px;
+  --text-serif-accent--line-height: 54px;
+  --text-serif-accent--letter-spacing: -0.5px;
+  --text-serif-accent--font-weight: 400;
+  --text-serif-accent-mobile: 32px;
+  --text-serif-accent-mobile--line-height: 38px;
+  --text-serif-accent-mobile--letter-spacing: -0.25px;
+  --text-serif-accent-mobile--font-weight: 400;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.6px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.3px;
+  --text-headline-md--font-weight: 600;
+  --text-title-md: 17px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.15px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 26px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+  --text-code-md: 13px;
+  --text-code-md--line-height: 18px;
+  --text-code-md--letter-spacing: 0.5px;
+  --text-code-md--font-weight: 500;
+  --text-code-sm: 12px;
+  --text-code-sm--line-height: 15px;
+  --text-code-sm--letter-spacing: 0.8px;
+  --text-code-sm--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0.5px;
+  --text-mono-md--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 15px;
+  --text-mono-sm--letter-spacing: 0.8px;
+  --text-mono-sm--font-weight: 500;
+
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 220ms;
+  --transition-delay-state-change: 0ms;
+  --transition-delay-surface-enter: 0ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0a1322;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer base {
+  .material-symbols-outlined,
+  .material-symbols-rounded,
+  .material-symbols-sharp,
+  .material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    -webkit-font-feature-settings: "liga";
+    font-feature-settings: "liga";
+  }
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 19, 34, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 19, 34, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(0, 216, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 216, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-matrix-dark {
+  background-image: radial-gradient(rgba(0, 216, 255, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes pulse-flow {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-energy-flow {
+  stroke-dasharray: 140 860;
+  animation: pulse-flow 5s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Nightward-style card crossfade animation */
+.nw-card-face {
+  transition: opacity 0.57s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nw-card:hover .nw-card-fill,
+.nw-card:focus-visible .nw-card-fill,
+.nw-card.is-on .nw-card-fill {
+  opacity: 1;
+}
+.nw-card:hover .nw-card-base,
+.nw-card:focus-visible .nw-card-base,
+.nw-card.is-on .nw-card-base {
+  opacity: 0;
+}
+
+/* Function-matrix timeline animations */
+@keyframes vidyutekPulseRing {
+  0% { transform: scale(1); opacity: 0.65; }
+  70% { transform: scale(1.42); opacity: 0; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+@keyframes vidyutekContentEnter {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vidyutekLiveDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.animate-pulse-ring { animation: vidyutekPulseRing 2s cubic-bezier(0.2, 0, 0, 1) infinite; }
+.animate-content-enter { animation: vidyutekContentEnter 260ms cubic-bezier(0.2, 0, 0, 1) both; }
+.animate-live-dot { animation: vidyutekLiveDot 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-ring,
+  .animate-content-enter,
+  .animate-live-dot {
+    animation: none !important;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Vidyutek Agents — box-free vertical timeline                         */
+/* ------------------------------------------------------------------ */
+@keyframes sleekRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-sleek-ring {
+  animation: sleekRing 2s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sleek-ring {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
