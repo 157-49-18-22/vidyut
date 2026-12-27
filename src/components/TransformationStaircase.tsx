@@ -42,12 +42,12 @@ const StaircaseRow: React.FC<{
     <div ref={rowRef} className="border-b border-white/12">
       <div className="grid grid-cols-1 md:grid-cols-12">
         <div
-          className={`relative min-h-[240px] sm:min-h-[270px] overflow-hidden border-x border-white/12 bg-[#060B14]/75 backdrop-blur-[2px] ${colClass}`}
+          className={`relative min-h-[240px] sm:min-h-[270px] overflow-hidden border-x border-white/12 bg-[#0b1120]/75 backdrop-blur-[2px] ${colClass}`}
         >
           {/* Scroll-driven Electric Cyan Fill Layer */}
           <motion.div
             style={{ scaleY: fillScaleY, transformOrigin: 'bottom' }}
-            className="pointer-events-none absolute inset-0 bg-[#00D8FF]"
+            className="pointer-events-none absolute inset-0 bg-[#00dffc]"
             aria-hidden="true"
           />
 
@@ -57,14 +57,14 @@ const StaircaseRow: React.FC<{
               <div>
                 <span
                   className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
-                    isFilled ? 'text-[#0A1322]/75' : 'text-[#00D8FF]'
+                    isFilled ? 'text-[#0f172a]/75' : 'text-[#00dffc]'
                   }`}
                 >
                   [ {step} ]
                 </span>
                 <h3
                   className={`mt-2 text-2xl sm:text-3xl font-bold tracking-tight transition-colors duration-300 ${
-                    isFilled ? 'text-[#0A1322]' : 'text-white'
+                    isFilled ? 'text-[#0f172a]' : 'text-white'
                   }`}
                 >
                   {title}
@@ -74,8 +74,8 @@ const StaircaseRow: React.FC<{
               <span
                 className={`flex h-11 w-11 shrink-0 items-center justify-center transition-colors duration-300 ${
                   isFilled
-                    ? 'bg-[#0A1322] text-[#00D8FF]'
-                    : 'bg-[#00D8FF] text-[#0A1322]'
+                    ? 'bg-[#0f172a] text-[#00dffc]'
+                    : 'bg-[#00dffc] text-[#0f172a]'
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -84,7 +84,7 @@ const StaircaseRow: React.FC<{
 
             <p
               className={`mt-10 max-w-sm text-sm leading-relaxed transition-colors duration-300 ${
-                isFilled ? 'text-[#0A1322]/90 font-medium' : 'text-white/70'
+                isFilled ? 'text-[#0f172a]/90 font-medium' : 'text-white/70'
               }`}
             >
               {desc}
@@ -98,10 +98,10 @@ const StaircaseRow: React.FC<{
 
 export const TransformationStaircase: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-[#060B14] pt-24 pb-8 text-white">
+    <section className="relative overflow-hidden bg-[#0b1120] pt-24 pb-8 text-white">
       <div className="pointer-events-none absolute inset-0 opacity-65">
         <Ferrofluid
-          colors={['#ffffff', '#E0FBFF', '#00D8FF']}
+          colors={['#ffffff', '#E0FBFF', '#00dffc']}
           spikeHeight={1}
           sharpness={2.5}
           tilt={48}
@@ -121,7 +121,7 @@ export const TransformationStaircase: React.FC = () => {
           lightMode={false}
         />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060B14]/65 via-transparent to-[#060B14]/75" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b1120]/65 via-transparent to-[#0b1120]/75" />
 
       <div className="relative w-full px-6 pb-16 sm:px-12 lg:px-16">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

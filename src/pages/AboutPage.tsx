@@ -21,13 +21,13 @@ export const AboutPage: React.FC = () => {
         ctaText="Start a Conversation"
       />
 
-      <section className="border-b border-[#0A1322]/10 bg-white py-24">
+      <section className="border-b border-[#0f172a]/10 bg-white py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-2">
             <Reveal>
-              <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-8">
+              <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-8">
                 <SectionEyebrow index="01" label="MISSION" />
-                <p className="text-xl font-semibold leading-relaxed text-[#0A1322]">
+                <p className="text-xl font-semibold leading-relaxed text-[#0f172a]">
                   Make advanced technology practical and dependable for every
                   industry.
                 </p>
@@ -35,7 +35,7 @@ export const AboutPage: React.FC = () => {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="h-full rounded-2xl border border-[#00D8FF]/40 bg-[#0A1322] p-8 text-white">
+              <div className="h-full rounded-2xl border border-[#00dffc]/40 bg-[#0f172a] p-8 text-white">
                 <SectionEyebrow index="02" label="VISION" dark />
                 <p className="text-xl font-semibold leading-relaxed text-white">
                   To be a trusted technology partner for intelligent
@@ -51,7 +51,7 @@ export const AboutPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionEyebrow index="03" label="VALUES" />
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
               How we build and operate
             </h2>
           </Reveal>
@@ -59,11 +59,11 @@ export const AboutPage: React.FC = () => {
           <StaggerGrid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {VALUES.map((val, idx) => (
               <StaggerItem key={val}>
-                <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-white p-6">
-                  <div className="font-mono text-xs font-bold text-[#00839E]">
+                <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-white p-6">
+                  <div className="font-mono text-xs font-bold text-[#028aa5]">
                     0{idx + 1}
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#0A1322]">
+                  <h3 className="mt-4 text-lg font-bold text-[#0f172a]">
                     {val}
                   </h3>
                 </div>

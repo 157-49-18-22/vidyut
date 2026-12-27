@@ -21,13 +21,13 @@ export const ContactPage: React.FC = () => {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             {submitted ? (
-              <div className="flex items-start gap-4 rounded-2xl border border-[#00839E]/35 bg-[#F6F9FC] p-8">
-                <CheckCircle2 className="h-7 w-7 shrink-0 text-[#00839E]" />
+              <div className="flex items-start gap-4 rounded-2xl border border-[#028aa5]/35 bg-[#F6F9FC] p-8">
+                <CheckCircle2 className="h-7 w-7 shrink-0 text-[#028aa5]" />
                 <div>
-                  <h2 className="text-xl font-bold text-[#0A1322]">
+                  <h2 className="text-xl font-bold text-[#0f172a]">
                     Enquiry Sent
                   </h2>
-                  <p className="mt-2 text-base text-[#0A1322]/75">
+                  <p className="mt-2 text-base text-[#0f172a]/75">
                     Thank you. We have received your enquiry and will contact
                     you shortly.
                   </p>
@@ -39,56 +39,56 @@ export const ContactPage: React.FC = () => {
                   e.preventDefault()
                   setSubmitted(true)
                 }}
-                className="space-y-5 rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7 sm:p-10"
+                className="space-y-5 rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7 sm:p-10"
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0A1322]/70">
+                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0f172a]/70">
                       Name *
                     </label>
                     <input
                       required
                       type="text"
-                      className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0A1322]/70">
+                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0f172a]/70">
                       Work email *
                     </label>
                     <input
                       required
                       type="email"
-                      className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0A1322]/70">
+                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0f172a]/70">
                       Phone *
                     </label>
                     <input
                       required
                       type="tel"
-                      className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0A1322]/70">
+                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0f172a]/70">
                       Company *
                     </label>
                     <input
                       required
                       type="text"
-                      className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0A1322]/70">
+                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0f172a]/70">
                       Industry *
                     </label>
                     <select
                       required
-                      className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                     >
                       {INDUSTRIES.map((i) => (
                         <option key={i.slug} value={i.name}>
@@ -99,12 +99,12 @@ export const ContactPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0A1322]/70">
+                    <label className="block font-mono text-xs uppercase tracking-wider text-[#0f172a]/70">
                       Service of interest *
                     </label>
                     <select
                       required
-                      className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                     >
                       <option>Artificial Intelligence</option>
                       <option>Cloud</option>
@@ -116,21 +116,21 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#0A1322]/70">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#0f172a]/70">
                     Message *
                   </label>
                   <textarea
                     required
                     rows={4}
-                    className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                   />
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#0A1322]/75">
+                <label className="flex items-start gap-2.5 text-xs text-[#0f172a]/75">
                   <input
                     required
                     type="checkbox"
-                    className="mt-0.5 rounded border-[#0A1322]/30 accent-[#00839E]"
+                    className="mt-0.5 rounded border-[#0f172a]/30 accent-[#028aa5]"
                   />
                   <span>
                     I consent to Vidyutek Solutions contacting me regarding this
@@ -140,10 +140,10 @@ export const ContactPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[#0A1322] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#111D33]"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-[#0f172a] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#111D33]"
                 >
                   <span>Send Enquiry</span>
-                  <ArrowRight className="h-4 w-4 text-[#00D8FF] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 text-[#00dffc] transition-transform group-hover:translate-x-1" />
                 </button>
               </form>
             )}
@@ -172,18 +172,18 @@ export const FaqsPage: React.FC = () => {
             return (
               <div
                 key={faq.q}
-                className="overflow-hidden rounded-xl border border-[#0A1322]/10 bg-[#F6F9FC]"
+                className="overflow-hidden rounded-xl border border-[#0f172a]/10 bg-[#F6F9FC]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   className="flex w-full items-center justify-between px-6 py-5 text-left"
                 >
-                  <span className="text-base font-semibold text-[#0A1322]">
+                  <span className="text-base font-semibold text-[#0f172a]">
                     {faq.q}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#00839E] transition-transform duration-200 ${
+                    className={`h-5 w-5 shrink-0 text-[#028aa5] transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -197,7 +197,7 @@ export const FaqsPage: React.FC = () => {
                       transition={{ duration: 0.22 }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-[#0A1322]/8 bg-white px-6 py-4 text-sm leading-relaxed text-[#0A1322]/75">
+                      <div className="border-t border-[#0f172a]/8 bg-white px-6 py-4 text-sm leading-relaxed text-[#0f172a]/75">
                         {faq.a}
                       </div>
                     </motion.div>
@@ -224,7 +224,7 @@ export const LegalPage: React.FC<{ title: string }> = ({ title }) => (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionEyebrow index="01" label="NOTICE" />
-        <p className="text-base leading-relaxed text-[#0A1322]/75">
+        <p className="text-base leading-relaxed text-[#0f172a]/75">
           This page is a placeholder for the final legal documentation to be
           reviewed and published prior to production launch.
         </p>

@@ -13,13 +13,13 @@ export const FinalCta: React.FC<{
   href = '/contact',
 }) => {
     return (
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#0A1322] py-24 text-white">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#0f172a] py-24 text-white">
         <div className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-70" />
         <div
           className="pointer-events-none absolute -bottom-32 left-1/2 h-80 w-[680px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(0,216,255,0.6) 0%, rgba(0,131,158,0.15) 60%, transparent 80%)',
+              'radial-gradient(circle, rgba(0, 223, 252,0.6) 0%, rgba(2, 138, 165,0.15) 60%, transparent 80%)',
           }}
         />
         <div className="relative w-full px-6 sm:px-12 lg:px-16">

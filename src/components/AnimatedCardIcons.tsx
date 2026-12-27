@@ -30,7 +30,7 @@ const LottieCardIcon: React.FC<{ path: string; className?: string }> = ({
   return (
     <div
       ref={containerRef}
-      className={`overflow-hidden drop-shadow-[0_14px_24px_rgba(0,216,255,0.25)] ${className}`}
+      className={`overflow-hidden drop-shadow-[0_14px_24px_rgba(0, 223, 252,0.25)] ${className}`}
       aria-hidden="true"
     />
   )

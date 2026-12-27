@@ -39,7 +39,7 @@ export const CapabilitiesKeychain: React.FC = () => {
           {/* Central Silver Split-Keyring */}
           <svg
             viewBox="0 0 180 90"
-            className="pointer-events-none relative z-30 h-20 w-40 -mt-3 drop-shadow-[0_10px_14px_rgba(10,19,34,0.28)]"
+            className="pointer-events-none relative z-30 h-20 w-40 -mt-3 drop-shadow-[0_10px_14px_rgba(15, 23, 42,0.28)]"
             aria-hidden="true"
           >
             <defs>
@@ -125,8 +125,8 @@ export const CapabilitiesKeychain: React.FC = () => {
                       draggable={false}
                       className={`h-72 w-auto sm:h-88 object-contain transition-all duration-300 ${
                         isTop
-                          ? 'scale-110 drop-shadow-[0_22px_34px_rgba(0,216,255,0.45)]'
-                          : 'opacity-90 hover:opacity-100 drop-shadow-[0_14px_20px_rgba(10,19,34,0.22)]'
+                          ? 'scale-110 drop-shadow-[0_22px_34px_rgba(0, 223, 252,0.45)]'
+                          : 'opacity-90 hover:opacity-100 drop-shadow-[0_14px_20px_rgba(15, 23, 42,0.22)]'
                       }`}
                     />
                   </button>
@@ -152,8 +152,8 @@ export const CapabilitiesKeychain: React.FC = () => {
                 onMouseLeave={() => setHoveredId(null)}
                 className={`border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition ${
                   isSelected
-                    ? 'border-[#0A1322] bg-[#00D8FF] text-[#0A1322] shadow-sm'
-                    : 'border-[#0A1322]/15 bg-white text-[#0A1322]/70 hover:border-[#0A1322]'
+                    ? 'border-[#0f172a] bg-[#00dffc] text-[#0f172a] shadow-sm'
+                    : 'border-[#0f172a]/15 bg-white text-[#0f172a]/70 hover:border-[#0f172a]'
                 }`}
               >
                 [ 0{idx + 1} ] {cap.title}
@@ -167,7 +167,7 @@ export const CapabilitiesKeychain: React.FC = () => {
       <div className="space-y-8 pt-6 lg:col-span-6 lg:pt-14">
         <Reveal>
           <SectionEyebrow index="4" label="CAPABILITIES" />
-          <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-5xl">
             Purpose-built capabilities for every business function.
           </h2>
         </Reveal>
@@ -179,15 +179,15 @@ export const CapabilitiesKeychain: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="border border-[#0A1322]/15 bg-white shadow-xl shadow-[#0A1322]/5"
+            className="border border-[#0f172a]/15 bg-white shadow-xl shadow-[#0f172a]/5"
           >
-            <div className="flex flex-col justify-between gap-4 border-b border-[#0A1322]/12 p-7 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#0f172a]/12 p-7 sm:flex-row sm:items-center">
               <div>
                 <BracketTag>0{activeIdx + 1}</BracketTag>
-                <h3 className="mt-2 text-3xl font-bold text-[#0A1322]">
+                <h3 className="mt-2 text-3xl font-bold text-[#0f172a]">
                   {activeCap.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#0A1322]/75 sm:text-base">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#0f172a]/75 sm:text-base">
                   {activeCap.line}
                 </p>
               </div>
@@ -196,18 +196,18 @@ export const CapabilitiesKeychain: React.FC = () => {
               </CensosButton>
             </div>
 
-            <div className="bg-[#0A1322] p-7 text-white bg-tech-grid-dark">
-              <div className="mb-3 font-mono text-[11px] uppercase tracking-wider text-[#00D8FF]">
+            <div className="bg-[#0f172a] p-7 text-white bg-tech-grid-dark">
+              <div className="mb-3 font-mono text-[11px] uppercase tracking-wider text-[#00dffc]">
                 INCLUDED CAPABILITIES
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {activeCap.bullets.map((b, bIdx) => (
                   <div
                     key={b}
-                    className="flex items-center justify-between border border-white/15 bg-[#060B14]/90 px-4 py-3.5"
+                    className="flex items-center justify-between border border-white/15 bg-[#0b1120]/90 px-4 py-3.5"
                   >
                     <span className="text-sm font-medium">{b}</span>
-                    <span className="font-mono text-[11px] text-[#00D8FF]">
+                    <span className="font-mono text-[11px] text-[#00dffc]">
                       0{bIdx + 1}
                     </span>
                   </div>
@@ -215,8 +215,8 @@ export const CapabilitiesKeychain: React.FC = () => {
               </div>
             </div>
 
-            <div className="overflow-hidden border-t border-[#0A1322]/12 bg-[#F4F7FA] py-2.5">
-              <div className="animate-marquee font-mono text-[11px] uppercase tracking-widest text-[#0A1322]/65">
+            <div className="overflow-hidden border-t border-[#0f172a]/12 bg-[#F4F7FA] py-2.5">
+              <div className="animate-marquee font-mono text-[11px] uppercase tracking-widest text-[#0f172a]/65">
                 {[...activeCap.bullets, ...activeCap.bullets, ...activeCap.bullets].map(
                   (b, i) => (
                     <span key={i} className="mx-6">

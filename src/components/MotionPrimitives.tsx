@@ -74,10 +74,10 @@ export const SectionEyebrow: React.FC<{
   <div
     className={`mb-5 inline-flex items-center font-mono text-xs uppercase tracking-[0.14em] ${
       badge
-        ? 'bg-[#00D8FF] px-2.5 py-1 font-semibold text-[#0A1322]'
+        ? 'bg-[#00dffc] px-2.5 py-1 font-semibold text-[#0f172a]'
         : dark
-          ? 'text-[#00D8FF]'
-          : 'text-[#00839E] font-medium'
+          ? 'text-[#00dffc]'
+          : 'text-[#028aa5] font-medium'
     }`}
   >
     <span>{index}--</span>
@@ -95,7 +95,7 @@ export const BracketTag: React.FC<{
 }> = ({ children, dark = false, className = '' }) => (
   <span
     className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] ${
-      dark ? 'text-[#00D8FF]' : 'text-[#00839E]'
+      dark ? 'text-[#00dffc]' : 'text-[#028aa5]'
     } ${className}`}
   >
     <span className="opacity-60">[</span>
@@ -117,7 +117,7 @@ export const CensosButton: React.FC<{
     return (
       <Link
         to={to}
-        className={`inline-flex items-center justify-center border border-[#0A1322]/15 bg-[#F4F7FA] px-5 py-3 text-sm font-medium text-[#0A1322] transition hover:border-[#0A1322]/40 hover:bg-white ${className}`}
+        className={`inline-flex items-center justify-center border border-[#0f172a]/15 bg-[#F4F7FA] px-5 py-3 text-sm font-medium text-[#0f172a] transition hover:border-[#0f172a]/40 hover:bg-white ${className}`}
       >
         {children}
       </Link>
@@ -130,11 +130,11 @@ export const CensosButton: React.FC<{
       to={to}
       className={`group inline-flex items-center gap-3 p-1 pr-5 text-sm font-medium transition ${
         isLight
-          ? 'bg-white text-[#0A1322] hover:bg-[#F4F7FA]'
-          : 'bg-[#0A1322] text-white hover:bg-[#111D33]'
+          ? 'bg-white text-[#0f172a] hover:bg-[#F4F7FA]'
+          : 'bg-[#0f172a] text-white hover:bg-[#111D33]'
       } ${className}`}
     >
-      <span className="flex h-8 w-8 items-center justify-center bg-[#00D8FF] text-[#0A1322] transition-transform group-hover:scale-95">
+      <span className="flex h-8 w-8 items-center justify-center bg-[#00dffc] text-[#0f172a] transition-transform group-hover:scale-95">
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
       <span>{children}</span>
@@ -150,15 +150,15 @@ export const PixelGridIcon: React.FC<{
 }> = ({ variant = 'cyan' }) => {
   const c1 =
     variant === 'cyan'
-      ? 'bg-[#00D8FF]'
+      ? 'bg-[#00dffc]'
       : variant === 'dark'
-        ? 'bg-[#0A1322]'
+        ? 'bg-[#0f172a]'
         : 'bg-white'
   const c2 =
     variant === 'cyan'
-      ? 'bg-[#00839E]'
+      ? 'bg-[#028aa5]'
       : variant === 'dark'
-        ? 'bg-[#0A1322]/30'
+        ? 'bg-[#0f172a]/30'
         : 'bg-white/30'
   return (
     <div className="grid h-6 w-6 grid-cols-2 gap-0.5">
@@ -184,9 +184,9 @@ export const PixelMosaicTransition: React.FC = () => {
           key={i}
           className={
             b === 1
-              ? 'bg-[#0A1322]'
+              ? 'bg-[#0f172a]'
               : b === 2
-                ? 'bg-[#00D8FF]'
+                ? 'bg-[#00dffc]'
                 : 'bg-white'
           }
         />
@@ -210,12 +210,12 @@ export const EnergyHeroBackdrop: React.FC = () => {
       >
         <path
           d="M-60 210 C 260 210, 420 120, 720 120 C 1020 120, 1180 280, 1500 280"
-          stroke="rgba(10, 19, 34, 0.06)"
+          stroke="rgba(15, 23, 42, 0.06)"
           strokeWidth="1.5"
         />
         <path
           d="M-60 440 C 300 440, 480 340, 760 360 C 1060 380, 1220 220, 1500 220"
-          stroke="rgba(10, 19, 34, 0.05)"
+          stroke="rgba(15, 23, 42, 0.05)"
           strokeWidth="1.5"
         />
         <path
@@ -235,14 +235,14 @@ export const EnergyHeroBackdrop: React.FC = () => {
         />
         <defs>
           <linearGradient id="energyCyan" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#00D8FF" stopOpacity="0" />
-            <stop offset="50%" stopColor="#00D8FF" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#00839E" stopOpacity="0" />
+            <stop offset="0%" stopColor="#00dffc" stopOpacity="0" />
+            <stop offset="50%" stopColor="#00dffc" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#028aa5" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="energyTeal" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#00839E" stopOpacity="0" />
-            <stop offset="50%" stopColor="#00E5FF" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#00D8FF" stopOpacity="0" />
+            <stop offset="0%" stopColor="#028aa5" stopOpacity="0" />
+            <stop offset="50%" stopColor="#00dffc" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#00dffc" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>

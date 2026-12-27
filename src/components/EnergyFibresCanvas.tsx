@@ -252,9 +252,9 @@ const lin = (c: [number, number, number]): [number, number, number] =>
 
 // Vidyutek Logo Palette: Electric Cyan + Deep Teal + Deep Navy
 const C_HI = lin(HEX('#e8fcff'))
-const C_MID = lin(HEX('#00d8ff'))
-const C_DEEP = lin(HEX('#00839e'))
-const C_BG = HEX('#0a1322')
+const C_MID = lin(HEX('#00dffc'))
+const C_DEEP = lin(HEX('#028aa5'))
+const C_BG = HEX('#0f172a')
 
 const aGrowTrack = track([
   [0.15, 0],

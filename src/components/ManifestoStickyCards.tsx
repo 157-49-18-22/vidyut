@@ -52,21 +52,21 @@ export const ManifestoStickyCards: React.FC = () => {
   return (
     <section
       ref={trackRef}
-      className="relative border-b border-[#0A1322]/12 bg-white md:h-[230vh]"
+      className="relative border-b border-[#0f172a]/12 bg-white md:h-[230vh]"
     >
       <div className="w-full px-6 py-16 sm:px-12 lg:px-16 md:sticky md:top-20 md:py-14">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
               <SectionEyebrow index="1" label="OPERATING MANIFESTO" />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-5xl">
                 Technology should live inside your operations.
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <Reveal delay={0.1}>
-              <p className="text-sm leading-relaxed text-[#0A1322]/65">
+              <p className="text-sm leading-relaxed text-[#0f172a]/65">
                 Not beside the business as another tool, but within the
                 decisions, handoffs, and controls that make the work move.
               </p>
@@ -102,9 +102,9 @@ export const ManifestoStickyCards: React.FC = () => {
                 </div>
 
                 {/* Base Face (Deep Navy with subtle Cyan border & notched corner badge) */}
-                <div className="nw-card-face nw-card-base absolute inset-0 flex flex-col justify-between rounded-[20px] border border-[#00D8FF]/40 bg-[#0A1322] p-7 text-white">
+                <div className="nw-card-face nw-card-base absolute inset-0 flex flex-col justify-between rounded-[20px] border border-[#00dffc]/40 bg-[#0f172a] p-7 text-white">
                   <div className="flex items-start justify-between">
-                    <span className="-ml-7 -mt-7 flex h-12 w-20 items-center justify-center rounded-br-[18px] border-b border-r border-[#00D8FF]/40 font-mono text-sm font-semibold text-[#00D8FF]">
+                    <span className="-ml-7 -mt-7 flex h-12 w-20 items-center justify-center rounded-br-[18px] border-b border-r border-[#00dffc]/40 font-mono text-sm font-semibold text-[#00dffc]">
                       /{item.num}
                     </span>
                     <PixelGridIcon variant="cyan" />
@@ -116,8 +116,8 @@ export const ManifestoStickyCards: React.FC = () => {
                     </h3>
                   </div>
 
-                  <div className="flex items-center justify-center gap-2.5 text-sm font-medium text-[#00D8FF]">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#00D8FF] text-[#0A1322]">
+                  <div className="flex items-center justify-center gap-2.5 text-sm font-medium text-[#00dffc]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#00dffc] text-[#0f172a]">
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                     <BracketTag dark>{item.tag}</BracketTag>
@@ -127,26 +127,26 @@ export const ManifestoStickyCards: React.FC = () => {
                 {/* Fill Face (Electric Cyan fill crossfade on hover/tap, revealing description) */}
                 <div
                   aria-hidden="true"
-                  className="nw-card-face nw-card-fill absolute inset-0 flex flex-col justify-between rounded-[20px] border border-[#0A1322]/25 bg-[#00D8FF] p-7 text-[#0A1322] opacity-0 shadow-2xl shadow-[#00D8FF]/20"
+                  className="nw-card-face nw-card-fill absolute inset-0 flex flex-col justify-between rounded-[20px] border border-[#0f172a]/25 bg-[#00dffc] p-7 text-[#0f172a] opacity-0 shadow-2xl shadow-[#00dffc]/20"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="-ml-7 -mt-7 flex h-12 w-20 items-center justify-center rounded-br-[18px] border-b border-r border-[#0A1322]/40 font-mono text-sm font-semibold text-[#0A1322]">
+                    <span className="-ml-7 -mt-7 flex h-12 w-20 items-center justify-center rounded-br-[18px] border-b border-r border-[#0f172a]/40 font-mono text-sm font-semibold text-[#0f172a]">
                       /{item.num}
                     </span>
                     <PixelGridIcon variant="dark" />
                   </div>
 
                   <div className="mt-40 text-center">
-                    <h3 className="text-2xl font-bold tracking-tight text-[#0A1322]">
+                    <h3 className="text-2xl font-bold tracking-tight text-[#0f172a]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#0A1322]/85">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#0f172a]/85">
                       {item.desc}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-[#0A1322]">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0A1322] text-[#00D8FF]">
+                  <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-[#0f172a]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0f172a] text-[#00dffc]">
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                     <span className="font-mono text-[11px] uppercase tracking-[0.12em]">

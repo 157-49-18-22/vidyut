@@ -24,25 +24,25 @@ export const ServiceDetailPage: React.FC<{ variant: ServiceVariant }> = ({
           subtitle="Useful AI is connected to your data, fits your workflow and can be measured. We build for that standard."
           ctaText="Discuss Your AI Use Case"
         />
-        <section className="border-b border-[#0A1322]/10 bg-white py-24">
+        <section className="border-b border-[#0f172a]/10 bg-white py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <SectionEyebrow index="01" label="SERVICES" />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
                 AI capabilities built for production
               </h2>
             </Reveal>
             <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {AI_SERVICES.map((item, idx) => (
                 <StaggerItem key={item.title}>
-                  <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
-                    <div className="font-mono text-xs text-[#00839E]">
+                  <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
+                    <div className="font-mono text-xs text-[#028aa5]">
                       0{idx + 1}
                     </div>
-                    <h3 className="mt-3 text-xl font-bold text-[#0A1322]">
+                    <h3 className="mt-3 text-xl font-bold text-[#0f172a]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#0A1322]/70">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#0f172a]/70">
                       {item.desc}
                     </p>
                   </div>
@@ -55,12 +55,12 @@ export const ServiceDetailPage: React.FC<{ variant: ServiceVariant }> = ({
         <section className="bg-[#F6F9FC] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="rounded-2xl border border-[#0A1322]/10 bg-white p-8 sm:p-12">
+              <div className="rounded-2xl border border-[#0f172a]/10 bg-white p-8 sm:p-12">
                 <SectionEyebrow index="02" label="RESPONSIBLE AI" />
-                <h2 className="text-2xl font-bold text-[#0A1322] sm:text-3xl">
+                <h2 className="text-2xl font-bold text-[#0f172a] sm:text-3xl">
                   Built with accountability
                 </h2>
-                <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#0A1322]/75">
+                <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#0f172a]/75">
                   Human oversight, role-based data access, testing before
                   release and monitoring after it.
                 </p>
@@ -87,21 +87,21 @@ export const ServiceDetailPage: React.FC<{ variant: ServiceVariant }> = ({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <SectionEyebrow index="01" label="SERVICES" />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
                 Cloud architecture and operations
               </h2>
             </Reveal>
             <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {CLOUD_SERVICES.map((item, idx) => (
                 <StaggerItem key={item.title}>
-                  <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
-                    <div className="font-mono text-xs text-[#00839E]">
+                  <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
+                    <div className="font-mono text-xs text-[#028aa5]">
                       0{idx + 1}
                     </div>
-                    <h3 className="mt-3 text-xl font-bold text-[#0A1322]">
+                    <h3 className="mt-3 text-xl font-bold text-[#0f172a]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#0A1322]/70">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#0f172a]/70">
                       {item.desc}
                     </p>
                   </div>
@@ -128,21 +128,21 @@ export const ServiceDetailPage: React.FC<{ variant: ServiceVariant }> = ({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <SectionEyebrow index="01" label="SERVICES" />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
                 End-to-end workflow and industrial automation
               </h2>
             </Reveal>
             <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {AUTOMATION_SERVICES.map((item, idx) => (
                 <StaggerItem key={item.title}>
-                  <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
-                    <div className="font-mono text-xs text-[#00839E]">
+                  <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
+                    <div className="font-mono text-xs text-[#028aa5]">
                       0{idx + 1}
                     </div>
-                    <h3 className="mt-3 text-xl font-bold text-[#0A1322]">
+                    <h3 className="mt-3 text-xl font-bold text-[#0f172a]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#0A1322]/70">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#0f172a]/70">
                       {item.desc}
                     </p>
                   </div>
@@ -164,22 +164,22 @@ export const ServiceDetailPage: React.FC<{ variant: ServiceVariant }> = ({
         subtitle="When ready-made tools force compromises, we build what your operation needs."
         ctaText="Scope Your Solution"
       />
-      <section className="border-b border-[#0A1322]/10 bg-white py-24">
+      <section className="border-b border-[#0f172a]/10 bg-white py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionEyebrow index="01" label="SOLUTIONS" />
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
               Custom enterprise platforms
             </h2>
           </Reveal>
           <StaggerGrid className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ENTERPRISE_SOLUTIONS.map((sol, idx) => (
               <StaggerItem key={sol}>
-                <div className="flex items-start gap-4 rounded-xl border border-[#0A1322]/10 bg-[#F6F9FC] p-6">
-                  <span className="font-mono text-xs font-semibold text-[#00839E]">
+                <div className="flex items-start gap-4 rounded-xl border border-[#0f172a]/10 bg-[#F6F9FC] p-6">
+                  <span className="font-mono text-xs font-semibold text-[#028aa5]">
                     0{idx + 1}
                   </span>
-                  <span className="text-base font-semibold text-[#0A1322]">
+                  <span className="text-base font-semibold text-[#0f172a]">
                     {sol}
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export const ServiceDetailPage: React.FC<{ variant: ServiceVariant }> = ({
         </div>
       </section>
 
-      <section className="bg-[#0A1322] py-24 text-white">
+      <section className="bg-[#0f172a] py-24 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionEyebrow index="02" label="DELIVERY PROCESS" dark />
@@ -201,7 +201,7 @@ export const ServiceDetailPage: React.FC<{ variant: ServiceVariant }> = ({
             {ENTERPRISE_DELIVERY_PROCESS.map((p) => (
               <StaggerItem key={p.step}>
                 <div className="h-full rounded-2xl border border-white/10 bg-[#111D33]/75 p-6">
-                  <div className="font-mono text-xs font-bold text-[#00D8FF]">
+                  <div className="font-mono text-xs font-bold text-[#00dffc]">
                     {p.step}
                   </div>
                   <h3 className="mt-3 text-lg font-bold text-white">

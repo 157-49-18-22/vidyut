@@ -43,11 +43,11 @@ export const SolutionsOverviewPage: React.FC = () => {
         ctaText="Start a Conversation"
       />
 
-      <section className="border-b border-[#0A1322]/10 bg-white py-24">
+      <section className="border-b border-[#0f172a]/10 bg-white py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionEyebrow index="01" label="SOLUTIONS" />
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
               Core engineering capabilities
             </h2>
           </Reveal>
@@ -57,23 +57,23 @@ export const SolutionsOverviewPage: React.FC = () => {
               <StaggerItem key={card.href}>
                 <Link
                   to={card.href}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-8 transition hover:border-[#00839E]/50 hover:bg-white hover:shadow-xl hover:shadow-[#0A1322]/5"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-8 transition hover:border-[#028aa5]/50 hover:bg-white hover:shadow-xl hover:shadow-[#0f172a]/5"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0A1322] text-[#00D8FF]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0f172a] text-[#00dffc]">
                         <card.icon className="h-5 w-5" />
                       </div>
-                      <ArrowRight className="h-4 w-4 text-[#0A1322]/30 transition-transform group-hover:translate-x-1 group-hover:text-[#00839E]" />
+                      <ArrowRight className="h-4 w-4 text-[#0f172a]/30 transition-transform group-hover:translate-x-1 group-hover:text-[#028aa5]" />
                     </div>
-                    <h3 className="mt-6 text-2xl font-bold text-[#0A1322]">
+                    <h3 className="mt-6 text-2xl font-bold text-[#0f172a]">
                       {card.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#0A1322]/70">
+                    <p className="mt-3 text-sm leading-relaxed text-[#0f172a]/70">
                       {card.desc}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-[#0A1322]/10">
+                  <div className="mt-6 pt-4 border-t border-[#0f172a]/10">
                     <BracketTag>Explore {card.title}</BracketTag>
                   </div>
                 </Link>
@@ -87,7 +87,7 @@ export const SolutionsOverviewPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionEyebrow index="02" label="ENGAGEMENT MODELS" />
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
               How we work with your team
             </h2>
           </Reveal>
@@ -95,14 +95,14 @@ export const SolutionsOverviewPage: React.FC = () => {
           <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {ENGAGEMENT_MODELS.map((model, idx) => (
               <StaggerItem key={model.title}>
-                <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-white p-6">
-                  <div className="font-mono text-xs text-[#00839E]">
+                <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-white p-6">
+                  <div className="font-mono text-xs text-[#028aa5]">
                     0{idx + 1}
                   </div>
-                  <h3 className="mt-3 text-lg font-bold text-[#0A1322]">
+                  <h3 className="mt-3 text-lg font-bold text-[#0f172a]">
                     {model.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#0A1322]/70">
+                  <p className="mt-2 text-sm leading-relaxed text-[#0f172a]/70">
                     {model.desc}
                   </p>
                 </div>

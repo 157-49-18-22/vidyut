@@ -27,15 +27,15 @@ export const IndustriesPage: React.FC = () => {
             <div className="grid gap-8 md:grid-cols-3">
               {activeIndustry.challenges && (
                 <Reveal>
-                  <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
+                  <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
                     <SectionEyebrow index="01" label="CHALLENGES" />
                     <ul className="space-y-3">
                       {activeIndustry.challenges.map((c) => (
                         <li
                           key={c}
-                          className="flex items-start gap-2.5 text-sm font-medium text-[#0A1322]/85"
+                          className="flex items-start gap-2.5 text-sm font-medium text-[#0f172a]/85"
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A1322]/40" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f172a]/40" />
                           <span>{c}</span>
                         </li>
                       ))}
@@ -45,7 +45,7 @@ export const IndustriesPage: React.FC = () => {
               )}
 
               <Reveal delay={0.08}>
-                <div className="h-full rounded-2xl border border-[#00D8FF]/40 bg-[#0A1322] p-7 text-white">
+                <div className="h-full rounded-2xl border border-[#00dffc]/40 bg-[#0f172a] p-7 text-white">
                   <SectionEyebrow index="02" label="WHAT WE BUILD" dark />
                   <ul className="space-y-3">
                     {activeIndustry.whatWeBuild.map((w) => (
@@ -53,7 +53,7 @@ export const IndustriesPage: React.FC = () => {
                         key={w}
                         className="flex items-start gap-2.5 text-sm font-medium text-white/90"
                       >
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00D8FF]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00dffc]" />
                         <span>{w}</span>
                       </li>
                     ))}
@@ -63,15 +63,15 @@ export const IndustriesPage: React.FC = () => {
 
               {activeIndustry.outcomes && (
                 <Reveal delay={0.16}>
-                  <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
+                  <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
                     <SectionEyebrow index="03" label="OUTCOMES WE TARGET" />
                     <ul className="space-y-3">
                       {activeIndustry.outcomes.map((o) => (
                         <li
                           key={o}
-                          className="flex items-start gap-2.5 text-sm font-medium text-[#0A1322]/85"
+                          className="flex items-start gap-2.5 text-sm font-medium text-[#0f172a]/85"
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00839E]" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#028aa5]" />
                           <span>{o}</span>
                         </li>
                       ))}
@@ -84,7 +84,7 @@ export const IndustriesPage: React.FC = () => {
             <div className="mt-12">
               <Link
                 to="/industries"
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#00839E] hover:text-[#0A1322]"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#028aa5] hover:text-[#0f172a]"
               >
                 <span>← All industries</span>
               </Link>
@@ -113,23 +113,23 @@ export const IndustriesPage: React.FC = () => {
               <StaggerItem key={ind.slug}>
                 <Link
                   to={`/industries/${ind.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-6 transition hover:border-[#00839E]/50 hover:bg-white hover:shadow-lg hover:shadow-[#0A1322]/5"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-6 transition hover:border-[#028aa5]/50 hover:bg-white hover:shadow-lg hover:shadow-[#0f172a]/5"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-[#00839E]">
+                      <span className="font-mono text-xs text-[#028aa5]">
                         0{idx + 1}
                       </span>
-                      <ArrowRight className="h-4 w-4 text-[#0A1322]/30 transition-transform group-hover:translate-x-1 group-hover:text-[#00839E]" />
+                      <ArrowRight className="h-4 w-4 text-[#0f172a]/30 transition-transform group-hover:translate-x-1 group-hover:text-[#028aa5]" />
                     </div>
-                    <h3 className="mt-4 text-xl font-bold text-[#0A1322]">
+                    <h3 className="mt-4 text-xl font-bold text-[#0f172a]">
                       {ind.name}
                     </h3>
-                    <p className="mt-2 text-sm text-[#0A1322]/70">
+                    <p className="mt-2 text-sm text-[#0f172a]/70">
                       {ind.headline}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-[#0A1322]/10">
+                  <div className="mt-6 pt-4 border-t border-[#0f172a]/10">
                     <BracketTag>Explore sector</BracketTag>
                   </div>
                 </Link>

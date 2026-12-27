@@ -26,10 +26,10 @@ export const OurWorkPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionEyebrow index="01" label="DELIVERY STRUCTURE" />
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
               How we document impact
             </h2>
-            <p className="mt-3 max-w-2xl text-base text-[#0A1322]/70">
+            <p className="mt-3 max-w-2xl text-base text-[#0f172a]/70">
               Case studies are published only with client permission and
               verified results.
             </p>
@@ -44,14 +44,14 @@ export const OurWorkPage: React.FC = () => {
               { step: '05', title: 'Measured result', desc: 'Verified impact in production.' },
             ].map((item) => (
               <StaggerItem key={item.step}>
-                <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-6">
-                  <div className="font-mono text-xs font-bold text-[#00839E]">
+                <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-6">
+                  <div className="font-mono text-xs font-bold text-[#028aa5]">
                     {item.step}
                   </div>
-                  <h3 className="mt-3 text-lg font-bold text-[#0A1322]">
+                  <h3 className="mt-3 text-lg font-bold text-[#0f172a]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#0A1322]/70">{item.desc}</p>
+                  <p className="mt-2 text-sm text-[#0f172a]/70">{item.desc}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -87,12 +87,12 @@ export const InsightsPage: React.FC = () => {
                 {activeArticle.points.map((pt, idx) => (
                   <div
                     key={pt}
-                    className="flex items-start gap-4 rounded-xl border border-[#0A1322]/10 bg-[#F6F9FC] p-5"
+                    className="flex items-start gap-4 rounded-xl border border-[#0f172a]/10 bg-[#F6F9FC] p-5"
                   >
-                    <span className="font-mono text-xs font-bold text-[#00839E] mt-0.5">
+                    <span className="font-mono text-xs font-bold text-[#028aa5] mt-0.5">
                       0{idx + 1}
                     </span>
-                    <p className="text-base leading-relaxed text-[#0A1322]/85">
+                    <p className="text-base leading-relaxed text-[#0f172a]/85">
                       {pt}
                     </p>
                   </div>
@@ -101,7 +101,7 @@ export const InsightsPage: React.FC = () => {
               <div className="mt-10">
                 <Link
                   to="/insights"
-                  className="font-mono text-xs uppercase tracking-wider text-[#00839E] hover:text-[#0A1322]"
+                  className="font-mono text-xs uppercase tracking-wider text-[#028aa5] hover:text-[#0f172a]"
                 >
                   ← Back to Insights
                 </Link>
@@ -130,18 +130,18 @@ export const InsightsPage: React.FC = () => {
               <StaggerItem key={article.slug}>
                 <Link
                   to={`/insights/${article.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7 transition hover:border-[#00839E]/50 hover:bg-white hover:shadow-lg hover:shadow-[#0A1322]/5"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7 transition hover:border-[#028aa5]/50 hover:bg-white hover:shadow-lg hover:shadow-[#0f172a]/5"
                 >
                   <div>
                     <BracketTag>{article.category}</BracketTag>
-                    <h2 className="mt-4 text-2xl font-bold text-[#0A1322] group-hover:text-[#00839E] transition">
+                    <h2 className="mt-4 text-2xl font-bold text-[#0f172a] group-hover:text-[#028aa5] transition">
                       {article.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#0A1322]/70">
+                    <p className="mt-3 text-sm leading-relaxed text-[#0f172a]/70">
                       {article.summary}
                     </p>
                   </div>
-                  <div className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-[#00839E]">
+                  <div className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-[#028aa5]">
                     <span>Read article</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -168,13 +168,13 @@ export const CareersPage: React.FC = () => {
         subtitle="Work on real industrial problems, take ownership early and keep learning."
       />
 
-      <section className="border-b border-[#0A1322]/10 bg-white py-24">
+      <section className="border-b border-[#0f172a]/10 bg-white py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-3">
             <Reveal>
-              <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
+              <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
                 <SectionEyebrow index="01" label="WHY JOIN US" />
-                <p className="text-sm leading-relaxed text-[#0A1322]/75">
+                <p className="text-sm leading-relaxed text-[#0f172a]/75">
                   Work directly on AI, cloud, and automation systems that run in
                   real industrial environments — with early ownership and
                   continuous learning.
@@ -182,9 +182,9 @@ export const CareersPage: React.FC = () => {
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
+              <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
                 <SectionEyebrow index="02" label="OPEN ROLES" />
-                <p className="text-sm leading-relaxed text-[#0A1322]/75">
+                <p className="text-sm leading-relaxed text-[#0f172a]/75">
                   We hire engineers across AI, cloud architecture, full-stack
                   enterprise systems, and industrial automation. Share your
                   profile below.
@@ -192,9 +192,9 @@ export const CareersPage: React.FC = () => {
               </div>
             </Reveal>
             <Reveal delay={0.16}>
-              <div className="h-full rounded-2xl border border-[#0A1322]/10 bg-[#F6F9FC] p-7">
+              <div className="h-full rounded-2xl border border-[#0f172a]/10 bg-[#F6F9FC] p-7">
                 <SectionEyebrow index="03" label="INTERNSHIPS" />
-                <p className="text-sm leading-relaxed text-[#0A1322]/75">
+                <p className="text-sm leading-relaxed text-[#0f172a]/75">
                   Hands-on engineering internships working alongside our product
                   and delivery teams on production problems.
                 </p>
@@ -209,18 +209,18 @@ export const CareersPage: React.FC = () => {
         <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionEyebrow index="04" label="APPLICATION FORM" />
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A1322]">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a]">
               Apply to Vidyutek
             </h2>
 
             {submitted ? (
-              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#00839E]/30 bg-white p-6">
-                <CheckCircle2 className="h-6 w-6 shrink-0 text-[#00839E]" />
+              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#028aa5]/30 bg-white p-6">
+                <CheckCircle2 className="h-6 w-6 shrink-0 text-[#028aa5]" />
                 <div>
-                  <h3 className="font-semibold text-[#0A1322]">
+                  <h3 className="font-semibold text-[#0f172a]">
                     Application received
                   </h3>
-                  <p className="mt-1 text-sm text-[#0A1322]/70">
+                  <p className="mt-1 text-sm text-[#0f172a]/70">
                     Thank you for applying. Our team will review your details
                     and reach out if there is a fit.
                   </p>
@@ -232,64 +232,64 @@ export const CareersPage: React.FC = () => {
                   e.preventDefault()
                   setSubmitted(true)
                 }}
-                className="mt-8 space-y-4 rounded-2xl border border-[#0A1322]/10 bg-white p-7"
+                className="mt-8 space-y-4 rounded-2xl border border-[#0f172a]/10 bg-white p-7"
               >
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-[#0A1322]/65">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-[#0f172a]/65">
                     Full Name *
                   </label>
                   <input
                     required
                     type="text"
-                    className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                   />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-[#0A1322]/65">
+                    <label className="block text-xs font-mono uppercase tracking-wider text-[#0f172a]/65">
                       Email *
                     </label>
                     <input
                       required
                       type="email"
-                      className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-[#0A1322]/65">
+                    <label className="block text-xs font-mono uppercase tracking-wider text-[#0f172a]/65">
                       Track *
                     </label>
-                    <select className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none">
+                    <select className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none">
                       <option>Full-time Role</option>
                       <option>Internship</option>
                     </select>
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-[#0A1322]/65">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-[#0f172a]/65">
                     Portfolio / GitHub / LinkedIn URL *
                   </label>
                   <input
                     required
                     type="url"
-                    className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-[#0A1322]/65">
+                  <label className="block text-xs font-mono uppercase tracking-wider text-[#0f172a]/65">
                     Note
                   </label>
                   <textarea
                     rows={3}
-                    className="mt-1.5 w-full rounded-lg border border-[#0A1322]/15 px-3.5 py-2.5 text-sm focus:border-[#00839E] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#0f172a]/15 px-3.5 py-2.5 text-sm focus:border-[#028aa5] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0A1322] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#111D33]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0f172a] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#111D33]"
                 >
                   <span>Submit Application</span>
-                  <ArrowRight className="h-4 w-4 text-[#00D8FF]" />
+                  <ArrowRight className="h-4 w-4 text-[#00dffc]" />
                 </button>
               </form>
             )}

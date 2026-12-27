@@ -11,7 +11,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }, [pathname])
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0A1322]">
+    <div className="flex min-h-screen flex-col bg-white text-[#0f172a]">
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

@@ -72,14 +72,14 @@ export const HomePage: React.FC = () => {
   return (
     <div className="bg-white">
       {/* 1-- HERO */}
-      <section className="relative overflow-hidden border-b border-[#0A1322]/12 bg-[#060B14]">
+      <section className="relative overflow-hidden border-b border-[#0f172a]/12 bg-[#0b1120]">
         <div className="relative flex min-h-[600px] sm:min-h-[680px] w-full items-center">
           {/* Full-Bleed Interactive LightTunnel Background */}
           <div className="absolute inset-0">
             <LightTunnel
               cableColor="#7CEBFF"
-              pulseColor="#00D8FF"
-              tunnelColor="#00839E"
+              pulseColor="#00dffc"
+              tunnelColor="#028aa5"
               tunnelOpacity={0.22}
               cableCount={68}
               pulseDensity={0.75}
@@ -123,7 +123,7 @@ export const HomePage: React.FC = () => {
             className="pointer-events-none absolute left-[61%] top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
             style={{
               background:
-                'radial-gradient(circle, rgba(0,216,255,0.42) 0%, rgba(0,131,158,0.18) 45%, transparent 75%)',
+                'radial-gradient(circle, rgba(0, 223, 252,0.42) 0%, rgba(2, 138, 165,0.18) 45%, transparent 75%)',
             }}
           />
 
@@ -157,16 +157,16 @@ export const HomePage: React.FC = () => {
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="absolute rounded-full bg-[#7CEBFF] shadow-[0_0_12px_rgba(0,216,255,0.9)]"
+                className="absolute rounded-full bg-[#7CEBFF] shadow-[0_0_12px_rgba(0, 223, 252,0.9)]"
               />
             ))}
           </div>
 
           {/* Subtle Left Readability Vignette */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060B14]/88 via-[#060B14]/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1120]/88 via-[#0b1120]/45 to-transparent" />
 
           {/* Hero Copy & CTAs */}
-          <div className="pointer-events-none relative z-10 w-full px-6 py-20 sm:px-12 lg:px-16">
+          <div className="pointer-events-none relative z-10 w-full px-6 pt-28 pb-20 sm:px-12 lg:px-16">
             <div className="max-w-xl space-y-5">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
@@ -175,7 +175,7 @@ export const HomePage: React.FC = () => {
               >
                 <Link
                   to={SITE.announcement.href}
-                  className="pointer-events-auto group inline-flex items-center gap-1.5 text-xs font-medium text-[#00D8FF] transition hover:text-white"
+                  className="pointer-events-auto group inline-flex items-center gap-1.5 text-xs font-medium text-[#00dffc] transition hover:text-white"
                 >
                   <span>
                     {SITE.announcement.badge}: {SITE.announcement.text}
@@ -208,7 +208,7 @@ export const HomePage: React.FC = () => {
               >
                 <Link
                   to="/contact"
-                  className="pointer-events-auto group inline-flex items-center gap-2 rounded-full border border-[#00D8FF] bg-[#00D8FF] px-5 py-2.5 text-sm font-semibold text-[#0A1322] transition hover:bg-white hover:border-white"
+                  className="pointer-events-auto group inline-flex items-center gap-2 rounded-full border border-[#00dffc] bg-[#00dffc] px-5 py-2.5 text-sm font-semibold text-[#0f172a] transition hover:bg-white hover:border-white"
                 >
                   <span>Book a Demo</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -228,25 +228,25 @@ export const HomePage: React.FC = () => {
       {/* <FunctionMatrix /> */}
 
       {/* Clients & Partners */}
-      <section className="border-b border-[#0A1322]/12 bg-[#F4F7FA]">
+      <section className="border-b border-[#0f172a]/12 bg-[#F4F7FA]">
         <div className="w-full pt-16 pb-12">
           <div className="px-6 text-center sm:px-12">
             <Reveal>
-              <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#00839E]">
+              <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#028aa5]">
                 -- OUR CLIENTS & PARTNERS --
               </div>
-              <h2 className="mx-auto mt-4 max-w-3xl text-2xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+              <h2 className="mx-auto mt-4 max-w-3xl text-2xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
                 We help businesses become intelligent enterprises through connected systems and
                 tailored solutions.
               </h2>
             </Reveal>
           </div>
-          <div className="mt-12 overflow-hidden border-y border-[#0A1322]/12 bg-white">
+          <div className="mt-12 overflow-hidden border-y border-[#0f172a]/12 bg-white">
             <div className="animate-marquee">
               {[...MARQUEE_PILLARS, ...MARQUEE_PILLARS].map((pillar, index) => (
                 <div
                   key={`${pillar}-${index}`}
-                  className="flex h-20 min-w-[240px] items-center justify-center border-r border-[#0A1322]/12 px-8 font-mono text-xs font-medium uppercase tracking-widest text-[#0A1322]/60 transition hover:bg-[#F4F7FA] hover:text-[#0A1322]"
+                  className="flex h-20 min-w-[240px] items-center justify-center border-r border-[#0f172a]/12 px-8 font-mono text-xs font-medium uppercase tracking-widest text-[#0f172a]/60 transition hover:bg-[#F4F7FA] hover:text-[#0f172a]"
                 >
                   {pillar}
                 </div>
@@ -259,15 +259,15 @@ export const HomePage: React.FC = () => {
       <ManifestoStickyCards />
 
       {/* 2-- VIDYUTEK FRAMEWORK */}
-      <section className="border-b border-[#0A1322]/12 bg-[#F4F7FA]">
+      <section className="border-b border-[#0f172a]/12 bg-[#F4F7FA]">
         <div className="w-full px-6 py-24 sm:px-12 lg:px-16">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-24 lg:pb-16">
               <SectionEyebrow index="2" label="VIDYUTEK FRAMEWORK" badge />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-5xl">
                 Three layers behind every intelligent enterprise.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#0A1322]/70 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-[#0f172a]/70 sm:text-base">
                 Connected systems that enhance operations, decisions, and teams without adding
                 tool sprawl.
               </p>
@@ -276,7 +276,7 @@ export const HomePage: React.FC = () => {
                   Book a Demo
                 </CensosButton>
               </div>
-              <p className="mt-10 hidden text-sm leading-relaxed text-[#0A1322]/65 lg:block">
+              <p className="mt-10 hidden text-sm leading-relaxed text-[#0f172a]/65 lg:block">
                 Vidyutek delivers systems that enhance operations, decisions, and empower teams.
               </p>
             </div>
@@ -287,21 +287,21 @@ export const HomePage: React.FC = () => {
                   <div
                     key={layer.num}
                     style={{ zIndex: index + 1 }}
-                    className="lg:sticky lg:top-24 border border-[#0A1322]/15 bg-white shadow-[0_12px_36px_rgba(10,19,34,0.06)]"
+                    className="lg:sticky lg:top-24 border border-[#0f172a]/15 bg-white shadow-[0_12px_36px_rgba(15, 23, 42,0.06)]"
                   >
                     <div className="p-8 sm:p-10">
                       <div className="flex items-center justify-between">
-                        <span className="flex h-10 w-10 items-center justify-center bg-[#00D8FF] text-[#0A1322]">
+                        <span className="flex h-10 w-10 items-center justify-center bg-[#00dffc] text-[#0f172a]">
                           <Icon className="h-5 w-5" />
                         </span>
                         <BracketTag>{layer.num}</BracketTag>
                       </div>
-                      <h3 className="mt-6 text-2xl font-bold text-[#0A1322]">{layer.title}</h3>
-                      <p className="mt-2.5 max-w-xl text-base leading-relaxed text-[#0A1322]/70">
+                      <h3 className="mt-6 text-2xl font-bold text-[#0f172a]">{layer.title}</h3>
+                      <p className="mt-2.5 max-w-xl text-base leading-relaxed text-[#0f172a]/70">
                         {layer.desc}
                       </p>
                     </div>
-                    <div className="relative h-56 overflow-hidden border-t border-[#0A1322]/10 bg-[#F4F7FA]">
+                    <div className="relative h-56 overflow-hidden border-t border-[#0f172a]/10 bg-[#F4F7FA]">
                       <svg
                         viewBox="0 0 600 220"
                         className="h-full w-full"
@@ -318,7 +318,7 @@ export const HomePage: React.FC = () => {
                             <path
                               d="M30 0 L60 17.3 L30 34.6 L0 17.3 Z"
                               fill="none"
-                              stroke="#0A1322"
+                              stroke="#0f172a"
                               strokeOpacity="0.08"
                               strokeWidth="1"
                             />
@@ -331,30 +331,30 @@ export const HomePage: React.FC = () => {
                             <g key={`${node.x}-${node.y}`}>
                               <polygon
                                 points={`${node.x},${node.y - 22} ${node.x + 38},${node.y} ${node.x},${node.y + 22} ${node.x - 38},${node.y}`}
-                                fill={active ? '#00D8FF' : '#FFFFFF'}
+                                fill={active ? '#00dffc' : '#FFFFFF'}
                                 fillOpacity={active ? 0.22 : 0.85}
-                                stroke={active ? '#00839E' : '#0A1322'}
+                                stroke={active ? '#028aa5' : '#0f172a'}
                                 strokeOpacity={active ? 0.55 : 0.14}
                                 strokeWidth="1.2"
                               />
                               <polygon
                                 points={`${node.x - 38},${node.y} ${node.x},${node.y + 22} ${node.x},${node.y + 44} ${node.x - 38},${node.y + 22}`}
-                                fill={active ? '#00D8FF' : '#E6ECF2'}
+                                fill={active ? '#00dffc' : '#E6ECF2'}
                                 fillOpacity={active ? 0.16 : 0.7}
-                                stroke={active ? '#00839E' : '#0A1322'}
+                                stroke={active ? '#028aa5' : '#0f172a'}
                                 strokeOpacity={active ? 0.45 : 0.12}
                                 strokeWidth="1.2"
                               />
                               <polygon
                                 points={`${node.x},${node.y + 22} ${node.x + 38},${node.y} ${node.x + 38},${node.y + 22} ${node.x},${node.y + 44}`}
-                                fill={active ? '#00839E' : '#D9E2EC'}
+                                fill={active ? '#028aa5' : '#D9E2EC'}
                                 fillOpacity={active ? 0.2 : 0.65}
-                                stroke={active ? '#00839E' : '#0A1322'}
+                                stroke={active ? '#028aa5' : '#0f172a'}
                                 strokeOpacity={active ? 0.45 : 0.12}
                                 strokeWidth="1.2"
                               />
                               {active && (
-                                <circle cx={node.x} cy={node.y} r="4" fill="#00D8FF" />
+                                <circle cx={node.x} cy={node.y} r="4" fill="#00dffc" />
                               )}
                             </g>
                           )
@@ -370,9 +370,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3-- WHY VIDYUTEK */}
-      <section className="border-b border-[#0A1322]/12 bg-white">
+      <section className="border-b border-[#0f172a]/12 bg-white">
         <div className="w-full">
-          <div className="relative overflow-hidden bg-[#0A1322] px-6 py-16 text-white sm:px-12">
+          <div className="relative overflow-hidden bg-[#0f172a] px-6 py-16 text-white sm:px-12">
             <div className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-60" />
             <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
@@ -386,14 +386,14 @@ export const HomePage: React.FC = () => {
               </CensosButton>
             </div>
           </div>
-          <div className="grid divide-y divide-[#0A1322]/12 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="grid divide-y divide-[#0f172a]/12 md:grid-cols-3 md:divide-x md:divide-y-0">
             {WHY_VIDYUTEK.map((item, index) => (
               <div key={item.title} className="flex flex-col justify-between p-8 sm:p-10">
                 <div>
-                  <h3 className="text-2xl font-bold text-[#0A1322]">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#0A1322]/70">{item.desc}</p>
+                  <h3 className="text-2xl font-bold text-[#0f172a]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#0f172a]/70">{item.desc}</p>
                 </div>
-                <div className="mt-12 flex items-center justify-between pt-4 border-t border-[#0A1322]/10">
+                <div className="mt-12 flex items-center justify-between pt-4 border-t border-[#0f172a]/10">
                   <PixelGridIcon variant="cyan" />
                   <BracketTag>0{index + 1}</BracketTag>
                 </div>
@@ -405,7 +405,7 @@ export const HomePage: React.FC = () => {
 
       {/* 4-- CAPABILITIES */}
       {/*
-      <section className="relative overflow-hidden border-b border-[#0A1322]/12 bg-gradient-to-b from-[#E8F0F7] via-[#F4F8FB] to-[#FFFFFF]">
+      <section className="relative overflow-hidden border-b border-[#0f172a]/12 bg-gradient-to-b from-[#E8F0F7] via-[#F4F8FB] to-[#FFFFFF]">
         <div className="pointer-events-none absolute inset-0 bg-tech-grid-light opacity-60" />
         <div className="relative w-full">
           <CapabilitiesKeychain />
@@ -420,11 +420,11 @@ export const HomePage: React.FC = () => {
       <AgentsTimeline />
 
       {/* 7-- INDUSTRY SOLUTIONS */}
-      <section className="relative overflow-hidden border-b border-[#0A1322]/12 bg-white">
+      <section className="relative overflow-hidden border-b border-[#0f172a]/12 bg-white">
         <div className="pointer-events-none absolute inset-0 opacity-45">
           <Threads
-            color="#00839E"
-            accentColor="#00D8FF"
+            color="#028aa5"
+            accentColor="#00dffc"
             lineCount={90}
             thickness={0.6}
             softness={1.3}
@@ -448,7 +448,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal>
               <SectionEyebrow index="7" label="INDUSTRY SOLUTIONS" />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-5xl">
                 Tailored to your industry.
               </h2>
             </Reveal>
@@ -461,24 +461,24 @@ export const HomePage: React.FC = () => {
               <StaggerItem key={industry.slug}>
                 <Link
                   to={`/industries/${industry.slug}`}
-                  className="group flex h-full min-h-[200px] flex-col justify-between border border-[#0A1322]/12 bg-[#F4F7FA]/85 p-7 backdrop-blur-sm transition hover:border-[#0A1322] hover:bg-white"
+                  className="group flex h-full min-h-[200px] flex-col justify-between border border-[#0f172a]/12 bg-[#F4F7FA]/85 p-7 backdrop-blur-sm transition hover:border-[#0f172a] hover:bg-white"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center bg-[#0A1322] font-mono text-xs font-bold text-[#00D8FF]">
+                      <span className="flex h-9 w-9 items-center justify-center bg-[#0f172a] font-mono text-xs font-bold text-[#00dffc]">
                         0{index + 1}
                       </span>
                       <BracketTag>
                         0{index + 1} / {industry.name}
                       </BracketTag>
                     </div>
-                    <span className="flex h-8 w-8 items-center justify-center border border-[#0A1322]/15 bg-white text-[#0A1322] transition group-hover:bg-[#00D8FF]">
+                    <span className="flex h-8 w-8 items-center justify-center border border-[#0f172a]/15 bg-white text-[#0f172a] transition group-hover:bg-[#00dffc]">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
                   <div className="mt-10">
-                    <h3 className="text-2xl font-bold text-[#0A1322]">{industry.name}</h3>
-                    <p className="mt-1.5 text-sm text-[#0A1322]/70">{industry.homeLine}</p>
+                    <h3 className="text-2xl font-bold text-[#0f172a]">{industry.name}</h3>
+                    <p className="mt-1.5 text-sm text-[#0f172a]/70">{industry.homeLine}</p>
                   </div>
                 </Link>
               </StaggerItem>
@@ -488,23 +488,23 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 10-- SECURITY AND GOVERNANCE */}
-      <section className="border-b border-[#0A1322]/12 bg-[#F4F7FA]">
+      <section className="border-b border-[#0f172a]/12 bg-[#F4F7FA]">
         <div className="w-full px-6 py-20 sm:px-12 lg:px-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <SectionEyebrow index="10" label="SECURITY AND GOVERNANCE" />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
                 Intelligence you can trust.
               </h2>
-              <p className="mt-4 text-base text-[#0A1322]/70">
+              <p className="mt-4 text-base text-[#0f172a]/70">
                 Role-based access, encryption, audit trails and human oversight.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-px border border-[#0A1322]/12 bg-[#0A1322]/12 lg:col-span-6">
+            <div className="grid grid-cols-2 gap-px border border-[#0f172a]/12 bg-[#0f172a]/12 lg:col-span-6">
               {SECURITY_ITEMS.map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-3 bg-white p-6">
-                  <Icon className="h-5 w-5 shrink-0 text-[#00839E]" />
-                  <span className="text-sm font-semibold text-[#0A1322]">{label}</span>
+                  <Icon className="h-5 w-5 shrink-0 text-[#028aa5]" />
+                  <span className="text-sm font-semibold text-[#0f172a]">{label}</span>
                 </div>
               ))}
             </div>
@@ -514,16 +514,16 @@ export const HomePage: React.FC = () => {
 
       {/* 11-- NEWS AND INSIGHTS */}
       {/*
-      <section className="border-b border-[#0A1322]/12 bg-white">
+      <section className="border-b border-[#0f172a]/12 bg-white">
         <div className="w-full px-6 py-24 sm:px-12 lg:px-16">
           <Reveal>
             <SectionEyebrow index="11" label="NEWS AND INSIGHTS" />
-            <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-5xl">
               Field notes for systems that have to work.
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-8 lg:grid-cols-12">
-            <div className="divide-y divide-[#0A1322]/12 border-y border-[#0A1322]/12 lg:col-span-7">
+            <div className="divide-y divide-[#0f172a]/12 border-y border-[#0f172a]/12 lg:col-span-7">
               {INSIGHTS_ARTICLES.map((article, index) => {
                 const isActive = activeInsight === index
                 return (
@@ -534,17 +534,17 @@ export const HomePage: React.FC = () => {
                   >
                     <div className="flex items-center justify-between gap-4">
                       <BracketTag>{article.category}</BracketTag>
-                      <span className="font-mono text-xs text-[#00839E]">0{index + 1}</span>
+                      <span className="font-mono text-xs text-[#028aa5]">0{index + 1}</span>
                     </div>
-                    <h3 className="mt-3 text-xl font-bold text-[#0A1322]">{article.title}</h3>
+                    <h3 className="mt-3 text-xl font-bold text-[#0f172a]">{article.title}</h3>
                     {isActive && (
                       <div className="mt-4 flex items-center justify-between gap-4">
-                        <p className="text-sm text-[#0A1322]/70 line-clamp-2">{article.summary}</p>
+                        <p className="text-sm text-[#0f172a]/70 line-clamp-2">{article.summary}</p>
                         <Link
                           to={`/insights/${article.slug}`}
-                          className="inline-flex shrink-0 items-center gap-2 bg-[#0A1322] p-1 pr-3 text-xs font-medium text-white"
+                          className="inline-flex shrink-0 items-center gap-2 bg-[#0f172a] p-1 pr-3 text-xs font-medium text-white"
                         >
-                          <span className="flex h-6 w-6 items-center justify-center bg-[#00D8FF] text-[#0A1322]">
+                          <span className="flex h-6 w-6 items-center justify-center bg-[#00dffc] text-[#0f172a]">
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </span>
                           <span>Read More</span>
@@ -556,7 +556,7 @@ export const HomePage: React.FC = () => {
               })}
             </div>
             <div className="lg:col-span-5">
-              <div className="flex h-full flex-col justify-between border border-[#0A1322]/15 bg-[#0A1322] p-8 text-white bg-tech-grid-dark">
+              <div className="flex h-full flex-col justify-between border border-[#0f172a]/15 bg-[#0f172a] p-8 text-white bg-tech-grid-dark">
                 <div>
                   <BracketTag dark>{selectedInsight.category}</BracketTag>
                   <h3 className="mt-5 text-2xl font-bold text-white">{selectedInsight.title}</h3>
@@ -583,7 +583,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-24">
                 <SectionEyebrow index="12" label="COMMON QUESTIONS" />
-                <h2 className="text-3xl font-bold tracking-tight text-[#0A1322] sm:text-5xl">
+                <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-5xl">
                   Everything worth knowing.
                 </h2>
                 <div className="mt-8">
@@ -597,7 +597,7 @@ export const HomePage: React.FC = () => {
               {FAQS.map((faq, index) => {
                 const isOpen = openFaq === index
                 return (
-                  <div key={faq.q} className="border border-[#0A1322]/12 bg-white">
+                  <div key={faq.q} className="border border-[#0f172a]/12 bg-white">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : index)}
@@ -605,10 +605,10 @@ export const HomePage: React.FC = () => {
                     >
                       <div className="flex items-center gap-4">
                         <BracketTag>0{index + 1}</BracketTag>
-                        <span className="text-base font-semibold text-[#0A1322]">{faq.q}</span>
+                        <span className="text-base font-semibold text-[#0f172a]">{faq.q}</span>
                       </div>
                       <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-[#00839E] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                        className={`h-5 w-5 shrink-0 text-[#028aa5] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                       />
                     </button>
                     <AnimatePresence initial={false}>
@@ -620,7 +620,7 @@ export const HomePage: React.FC = () => {
                           transition={{ duration: 0.22 }}
                           className="overflow-hidden"
                         >
-                          <div className="border-t border-[#0A1322]/10 px-6 py-4 text-sm leading-relaxed text-[#0A1322]/75">
+                          <div className="border-t border-[#0f172a]/10 px-6 py-4 text-sm leading-relaxed text-[#0f172a]/75">
                             {faq.a}
                           </div>
                         </motion.div>
