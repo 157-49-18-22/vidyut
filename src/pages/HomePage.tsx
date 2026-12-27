@@ -13,7 +13,7 @@ import {
 import {
   FAQS,
   INDUSTRIES,
-  INSIGHTS_ARTICLES,
+  // INSIGHTS_ARTICLES,
   SITE,
   VIDYUTEK_FRAMEWORK,
   WHY_VIDYUTEK,
@@ -28,12 +28,14 @@ import {
   StaggerGrid,
   StaggerItem,
 } from '../components/MotionPrimitives'
-import { FinalCta } from '../components/FinalCta'
-import { FunctionMatrix } from '../components/FunctionMatrix'
-import { CapabilitiesKeychain } from '../components/CapabilitiesKeychain'
+// import { FinalCta } from '../components/FinalCta'
+// import { FunctionMatrix } from '../components/FunctionMatrix'
+// import { CapabilitiesKeychain } from '../components/CapabilitiesKeychain'
 import { ManifestoStickyCards } from '../components/ManifestoStickyCards'
 import { TransformationStaircase } from '../components/TransformationStaircase'
 import { AgentsTimeline } from '../components/AgentsTimeline'
+import LightTunnel from '../components/LightTunnel'
+import Threads from '../components/Threads'
 
 const MARQUEE_PILLARS = [
   'ARTIFICIAL INTELLIGENCE',
@@ -61,92 +63,169 @@ const SECURITY_ITEMS = [
 ]
 
 export const HomePage: React.FC = () => {
-  const [activeInsight, setActiveInsight] = useState(0)
+  // const [activeInsight, setActiveInsight] = useState(0)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   const featuredIndustries = INDUSTRIES.filter((industry) => industry.featuredOnHome)
-  const selectedInsight = INSIGHTS_ARTICLES[activeInsight] ?? INSIGHTS_ARTICLES[0]
+  // const selectedInsight = INSIGHTS_ARTICLES[activeInsight] ?? INSIGHTS_ARTICLES[0]
 
   return (
     <div className="bg-white">
       {/* 1-- HERO */}
-      <section className="relative overflow-hidden border-b border-[#0A1322]/12 bg-[#f7f7f6]">
-        <div className="relative w-full">
-          <div className="relative flex min-h-[580px] sm:min-h-[660px] items-center overflow-hidden bg-[#f7f7f6]">
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:-right-[8%] lg:w-[62%]">
-              <video
-                className="h-full w-full object-cover object-center"
-                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-hidden="true"
+      <section className="relative overflow-hidden border-b border-[#0A1322]/12 bg-[#060B14]">
+        <div className="relative flex min-h-[600px] sm:min-h-[680px] w-full items-center">
+          {/* Full-Bleed Interactive LightTunnel Background */}
+          <div className="absolute inset-0">
+            <LightTunnel
+              cableColor="#7CEBFF"
+              pulseColor="#00D8FF"
+              tunnelColor="#00839E"
+              tunnelOpacity={0.22}
+              cableCount={68}
+              pulseDensity={0.75}
+              flowDirection="inward"
+              mouseInteraction
+              clickSurge
+              speed={0.08}
+              pulseSpeed={0.9}
+              pulseLength={0.34}
+              pulseBlend={0.65}
+              pulseWidth={1.2}
+              thickness={0.4}
+              rimWidth={0.28}
+              waviness={0.22}
+              sway={0.35}
+              bend={0.38}
+              glow={1.55}
+              size={1.08}
+              centerX={0.22}
+              centerY={0}
+              fadeNear={0.42}
+              fadeFar={2.1}
+              brightness={1.25}
+              colorVariance
+              grain
+              grainIntensity={0.03}
+              mouseStrength={0.14}
+              intro
+              lightMode={false}
+            />
+          </div>
+
+          {/* Volumetric Tunnel Core Breathing Glow (gives 3D physical depth) */}
+          <motion.div
+            aria-hidden="true"
+            animate={{
+              scale: [0.92, 1.12, 0.92],
+              opacity: [0.35, 0.62, 0.35],
+            }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute left-[61%] top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(0,216,255,0.42) 0%, rgba(0,131,158,0.18) 45%, transparent 75%)',
+            }}
+          />
+
+          {/* Floating Ambient Light Motes for Atmospheric Realism */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            {[
+              { left: '48%', top: '28%', size: 3, dur: 5.5, delay: 0 },
+              { left: '66%', top: '22%', size: 2.5, dur: 6.2, delay: 0.8 },
+              { left: '74%', top: '64%', size: 3.5, dur: 4.8, delay: 1.4 },
+              { left: '54%', top: '72%', size: 2, dur: 5.9, delay: 0.4 },
+              { left: '82%', top: '42%', size: 3, dur: 6.8, delay: 1.9 },
+              { left: '38%', top: '58%', size: 2.5, dur: 5.2, delay: 1.1 },
+            ].map((mote, idx) => (
+              <motion.span
+                key={idx}
+                style={{
+                  left: mote.left,
+                  top: mote.top,
+                  width: mote.size,
+                  height: mote.size,
+                }}
+                animate={{
+                  y: [0, -24, 0],
+                  x: [0, idx % 2 === 0 ? 12 : -12, 0],
+                  opacity: [0.15, 0.85, 0.15],
+                  scale: [0.8, 1.35, 0.8],
+                }}
+                transition={{
+                  duration: mote.dur,
+                  delay: mote.delay,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="absolute rounded-full bg-[#7CEBFF] shadow-[0_0_12px_rgba(0,216,255,0.9)]"
               />
-              <div className="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-[#f7f7f6] via-[#f7f7f6]/70 to-transparent" />
-            </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f7f7f6]/92 via-[#f7f7f6]/55 to-transparent lg:hidden" />
-            <div className="relative z-10 w-full px-6 py-20 sm:px-12 lg:px-16">
-              <div className="max-w-xl space-y-5">
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
+            ))}
+          </div>
+
+          {/* Subtle Left Readability Vignette */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060B14]/88 via-[#060B14]/45 to-transparent" />
+
+          {/* Hero Copy & CTAs */}
+          <div className="pointer-events-none relative z-10 w-full px-6 py-20 sm:px-12 lg:px-16">
+            <div className="max-w-xl space-y-5">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Link
+                  to={SITE.announcement.href}
+                  className="pointer-events-auto group inline-flex items-center gap-1.5 text-xs font-medium text-[#00D8FF] transition hover:text-white"
                 >
-                  <Link
-                    to={SITE.announcement.href}
-                    className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#00839E] transition hover:text-[#0A1322]"
-                  >
-                    <span>
-                      {SITE.announcement.badge}: {SITE.announcement.text}
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </motion.div>
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.08 }}
-                  className="text-3xl font-semibold tracking-tight text-[#0A1322] sm:text-5xl lg:leading-[1.08]"
+                  <span>
+                    {SITE.announcement.badge}: {SITE.announcement.text}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </motion.div>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.08 }}
+                className="text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:leading-[1.08]"
+              >
+                Engineering Intelligent Enterprises
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.16 }}
+                className="text-sm leading-relaxed text-white/75 sm:text-base"
+              >
+                AI, cloud and automation built into the way your business works, for faster
+                decisions, smoother workflows and continuous improvement.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.24 }}
+                className="flex flex-wrap items-center gap-3 pt-2"
+              >
+                <Link
+                  to="/contact"
+                  className="pointer-events-auto group inline-flex items-center gap-2 rounded-full border border-[#00D8FF] bg-[#00D8FF] px-5 py-2.5 text-sm font-semibold text-[#0A1322] transition hover:bg-white hover:border-white"
                 >
-                  Engineering Intelligent Enterprises
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.16 }}
-                  className="text-sm leading-relaxed text-[#0A1322]/65 sm:text-base"
+                  <span>Book a Demo</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  to="/solutions"
+                  className="pointer-events-auto inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:border-white hover:bg-white/15"
                 >
-                  AI, cloud and automation built into the way your business works, for faster
-                  decisions, smoother workflows and continuous improvement.
-                </motion.p>
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.24 }}
-                  className="flex flex-wrap items-center gap-3 pt-2"
-                >
-                  <Link
-                    to="/contact"
-                    className="group inline-flex items-center gap-2 rounded-full border border-[#00839E] bg-white/70 px-5 py-2.5 text-sm font-medium text-[#00839E] backdrop-blur-sm transition hover:bg-[#0A1322] hover:border-[#0A1322] hover:text-[#00D8FF]"
-                  >
-                    <span>Book a Demo</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                  <Link
-                    to="/solutions"
-                    className="inline-flex items-center justify-center rounded-full border border-[#0A1322]/15 bg-white/70 px-5 py-2.5 text-sm font-medium text-[#0A1322] backdrop-blur-sm transition hover:border-[#0A1322]"
-                  >
-                    Explore More
-                  </Link>
-                </motion.div>
-              </div>
+                  Explore More
+                </Link>
+              </motion.div>
             </div>
           </div>
         </div>
       </section>
 
-      <FunctionMatrix />
+      {/* <FunctionMatrix /> */}
 
       {/* Clients & Partners */}
       <section className="border-b border-[#0A1322]/12 bg-[#F4F7FA]">
@@ -325,12 +404,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4-- CAPABILITIES */}
+      {/*
       <section className="relative overflow-hidden border-b border-[#0A1322]/12 bg-gradient-to-b from-[#E8F0F7] via-[#F4F8FB] to-[#FFFFFF]">
         <div className="pointer-events-none absolute inset-0 bg-tech-grid-light opacity-60" />
         <div className="relative w-full">
           <CapabilitiesKeychain />
         </div>
       </section>
+      */}
 
       <PixelMosaicTransition />
       <TransformationStaircase />
@@ -339,8 +420,31 @@ export const HomePage: React.FC = () => {
       <AgentsTimeline />
 
       {/* 7-- INDUSTRY SOLUTIONS */}
-      <section className="border-b border-[#0A1322]/12 bg-white">
-        <div className="w-full px-6 py-24 sm:px-12 lg:px-16">
+      <section className="relative overflow-hidden border-b border-[#0A1322]/12 bg-white">
+        <div className="pointer-events-none absolute inset-0 opacity-45">
+          <Threads
+            color="#00839E"
+            accentColor="#00D8FF"
+            lineCount={90}
+            thickness={0.6}
+            softness={1.3}
+            amplitude={1.7}
+            distance={0.4}
+            waves={1.05}
+            speed={0.6}
+            split={0.04}
+            fray={0.5}
+            angle={25}
+            taper={0.85}
+            brightness={1.4}
+            parting={0}
+            enableMouseInteraction
+            fade={0}
+            opacity={1}
+            seed={0}
+          />
+        </div>
+        <div className="relative z-10 w-full px-6 py-24 sm:px-12 lg:px-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal>
               <SectionEyebrow index="7" label="INDUSTRY SOLUTIONS" />
@@ -357,7 +461,7 @@ export const HomePage: React.FC = () => {
               <StaggerItem key={industry.slug}>
                 <Link
                   to={`/industries/${industry.slug}`}
-                  className="group flex h-full min-h-[200px] flex-col justify-between border border-[#0A1322]/12 bg-[#F4F7FA] p-7 transition hover:border-[#0A1322] hover:bg-white"
+                  className="group flex h-full min-h-[200px] flex-col justify-between border border-[#0A1322]/12 bg-[#F4F7FA]/85 p-7 backdrop-blur-sm transition hover:border-[#0A1322] hover:bg-white"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
@@ -409,6 +513,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 11-- NEWS AND INSIGHTS */}
+      {/*
       <section className="border-b border-[#0A1322]/12 bg-white">
         <div className="w-full px-6 py-24 sm:px-12 lg:px-16">
           <Reveal>
@@ -469,6 +574,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+      */}
 
       {/* 12-- COMMON QUESTIONS */}
       <section className="bg-[#F4F7FA]">
@@ -528,7 +634,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <FinalCta />
+      {/* <FinalCta /> */}
     </div>
   )
 }

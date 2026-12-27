@@ -60,6 +60,7 @@ export const NAV_MENUS = [
       },
     ],
   },
+  /*
   {
     label: 'Industries',
     href: '/industries',
@@ -74,6 +75,7 @@ export const NAV_MENUS = [
       { title: 'Public Sector', desc: 'Services citizens can rely on', href: '/industries/public-sector' },
     ],
   },
+  */
   {
     label: 'Company',
     href: '/about',
@@ -82,6 +84,7 @@ export const NAV_MENUS = [
       { title: 'Careers', desc: 'Build things that matter', href: '/careers' },
     ],
   },
+  /*
   {
     label: 'Resources',
     href: '/insights',
@@ -90,6 +93,7 @@ export const NAV_MENUS = [
       { title: 'FAQs', desc: 'Everything worth knowing', href: '/faqs' },
     ],
   },
+  */
 ]
 
 export const FUNCTION_TABS = [

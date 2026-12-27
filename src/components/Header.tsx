@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { NAV_MENUS } from '../data/content'
 import { VidyutekLogo } from './Logo'
 
@@ -133,6 +133,7 @@ export const Header: React.FC = () => {
             )
           })}
 
+          {/*
           <Link
             to="/work"
             onMouseEnter={() => {
@@ -154,9 +155,11 @@ export const Header: React.FC = () => {
             )}
             Our Work
           </Link>
+          */}
         </nav>
 
         {/* Right Sleek CTA Pill */}
+        {/*
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             to="/contact"
@@ -167,6 +170,7 @@ export const Header: React.FC = () => {
             <ArrowUpRight className="h-3.5 w-3.5 text-[#00D8FF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
           </Link>
         </div>
+        */}
 
         {/* Mobile Toggle */}
         <button
@@ -213,6 +217,7 @@ export const Header: React.FC = () => {
                   </div>
                 </div>
               ))}
+              {/*
               <div className="pt-3 border-t border-[#0A1322]/10 flex flex-col gap-2">
                 <Link
                   to="/work"
@@ -231,6 +236,7 @@ export const Header: React.FC = () => {
                   <ArrowUpRight className="h-4 w-4 text-[#00D8FF]" />
                 </Link>
               </div>
+              */}
             </div>
           </motion.div>
         )}

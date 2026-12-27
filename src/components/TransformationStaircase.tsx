@@ -3,6 +3,7 @@ import { motion, useInView, useScroll, useSpring } from 'framer-motion'
 import { Box, Eye, Layers, Network } from 'lucide-react'
 import { TRANSFORMATION_PROCESS } from '../data/content'
 import { CensosButton, Reveal, SectionEyebrow } from './MotionPrimitives'
+import Ferrofluid from './Ferrofluid'
 
 const STEP_ICONS = [Eye, Network, Box, Layers] as const
 
@@ -41,7 +42,7 @@ const StaircaseRow: React.FC<{
     <div ref={rowRef} className="border-b border-white/12">
       <div className="grid grid-cols-1 md:grid-cols-12">
         <div
-          className={`relative min-h-[240px] sm:min-h-[270px] overflow-hidden border-x border-white/12 bg-[#060B14] ${colClass}`}
+          className={`relative min-h-[240px] sm:min-h-[270px] overflow-hidden border-x border-white/12 bg-[#060B14]/75 backdrop-blur-[2px] ${colClass}`}
         >
           {/* Scroll-driven Electric Cyan Fill Layer */}
           <motion.div
@@ -98,7 +99,29 @@ const StaircaseRow: React.FC<{
 export const TransformationStaircase: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-[#060B14] pt-24 pb-8 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-45" />
+      <div className="pointer-events-none absolute inset-0 opacity-65">
+        <Ferrofluid
+          colors={['#ffffff', '#E0FBFF', '#00D8FF']}
+          spikeHeight={1}
+          sharpness={2.5}
+          tilt={48}
+          mouseInteraction
+          clickPulse
+          brightness={1}
+          scale={1.6}
+          turbulence={1}
+          fluidity={0.5}
+          speed={0.5}
+          magnetism={1}
+          variation={0}
+          flowDirection="down"
+          mouseStrength={1}
+          mouseRadius={0.22}
+          intro
+          lightMode={false}
+        />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060B14]/65 via-transparent to-[#060B14]/75" />
 
       <div className="relative w-full px-6 pb-16 sm:px-12 lg:px-16">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
