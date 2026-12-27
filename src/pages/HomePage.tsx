@@ -1,17 +1,17 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
   Bot,
-  ChevronDown,
-  Lock,
+  // ChevronDown,
+  // Lock,
   ShieldCheck,
   Workflow,
 } from 'lucide-react'
 import {
-  FAQS,
+  // FAQS,
   INDUSTRIES,
   // INSIGHTS_ARTICLES,
   SITE,
@@ -33,9 +33,10 @@ import {
 // import { CapabilitiesKeychain } from '../components/CapabilitiesKeychain'
 import { ManifestoStickyCards } from '../components/ManifestoStickyCards'
 import { TransformationStaircase } from '../components/TransformationStaircase'
-import { AgentsTimeline } from '../components/AgentsTimeline'
+// import { AgentsTimeline } from '../components/AgentsTimeline'
 import LightTunnel from '../components/LightTunnel'
 import Threads from '../components/Threads'
+import Ferrofluid from '../components/Ferrofluid'
 import { FrameworkLayerVisual } from '../components/FrameworkLayerVisual'
 
 const MARQUEE_PILLARS = [
@@ -47,16 +48,18 @@ const MARQUEE_PILLARS = [
   'PREDICTIVE ANALYTICS',
 ]
 
+/*
 const SECURITY_ITEMS = [
   { icon: Lock, label: 'Role-based access' },
   { icon: ShieldCheck, label: 'Encryption' },
   { icon: Workflow, label: 'Audit trails' },
   { icon: Bot, label: 'Human oversight' },
 ]
+*/
 
 export const HomePage: React.FC = () => {
   // const [activeInsight, setActiveInsight] = useState(0)
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
+  // const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   const featuredIndustries = INDUSTRIES.filter((industry) => industry.featuredOnHome)
   // const selectedInsight = INSIGHTS_ARTICLES[activeInsight] ?? INSIGHTS_ARTICLES[0]
@@ -305,9 +308,31 @@ export const HomePage: React.FC = () => {
       {/* 3-- WHY VIDYUTEK */}
       <section className="border-b border-[#0f172a]/12 bg-white">
         <div className="w-full">
-          <div className="relative overflow-hidden bg-[#0f172a] px-6 py-16 text-white sm:px-12">
-            <div className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-60" />
-            <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="relative overflow-hidden bg-[#0b1120] px-6 py-20 text-white sm:px-12">
+            <div className="pointer-events-none absolute inset-0 opacity-75">
+              <Ferrofluid
+                colors={['#ffffff', '#E0FBFF', '#00dffc']}
+                spikeHeight={1}
+                sharpness={2.5}
+                tilt={48}
+                mouseInteraction
+                clickPulse
+                brightness={1}
+                scale={1.6}
+                turbulence={1}
+                fluidity={0.5}
+                speed={0.5}
+                magnetism={1}
+                variation={0}
+                flowDirection="down"
+                mouseStrength={1}
+                mouseRadius={0.22}
+                intro
+                lightMode={false}
+              />
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1120]/75 via-[#0b1120]/35 to-[#0b1120]/55" />
+            <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
                 <SectionEyebrow index="3" label="WHY VIDYUTEK" badge />
                 <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -350,7 +375,7 @@ export const HomePage: React.FC = () => {
       <TransformationStaircase />
 
       {/* 6-- VIDYUTEK AGENTS (Vertical Timeline) */}
-      <AgentsTimeline />
+      {/* <AgentsTimeline /> */}
 
       {/* 7-- INDUSTRY SOLUTIONS */}
       <section className="relative overflow-hidden border-b border-[#0f172a]/12 bg-white">
@@ -421,6 +446,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 10-- SECURITY AND GOVERNANCE */}
+      {/*
       <section className="border-b border-[#0f172a]/12 bg-[#F4F7FA]">
         <div className="w-full px-6 py-20 sm:px-12 lg:px-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -444,6 +470,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+      */}
 
       {/* 11-- NEWS AND INSIGHTS */}
       {/*
@@ -510,6 +537,7 @@ export const HomePage: React.FC = () => {
       */}
 
       {/* 12-- COMMON QUESTIONS */}
+      {/*
       <section className="bg-[#F4F7FA]">
         <div className="w-full px-6 py-24 sm:px-12 lg:px-16">
           <div className="grid gap-12 lg:grid-cols-12">
@@ -566,6 +594,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+      */}
 
       {/* <FinalCta /> */}
     </div>
