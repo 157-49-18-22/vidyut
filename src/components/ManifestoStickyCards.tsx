@@ -107,9 +107,16 @@ export const ManifestoStickyCards: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Base Face (Deep Navy with subtle Cyan border, tech grid & notched badge) */}
+                {/* Base Face (Deep Navy with subtle Cyan border, smooth radial glow & notched badge) */}
                 <div className="nw-card-face nw-card-base absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#00dffc]/35 bg-[#0f172a] p-8 text-white shadow-[0_18px_48px_rgba(15,23,42,0.16)]">
-                  <div className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-30" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 50% 25%, rgba(0, 223, 252, 0.10), transparent 60%), radial-gradient(circle at 85% 90%, rgba(2, 138, 165, 0.16), transparent 55%)',
+                    }}
+                  />
 
                   <div className="relative z-10 flex items-start justify-between">
                     <span className="-ml-8 -mt-8 flex h-13 w-22 items-center justify-center rounded-br-[20px] border-b border-r border-[#00dffc]/35 bg-[#0b1120]/70 font-mono text-sm font-semibold text-[#00dffc]">
