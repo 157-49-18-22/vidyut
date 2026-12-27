@@ -52,9 +52,9 @@ export const ManifestoStickyCards: React.FC = () => {
   return (
     <section
       ref={trackRef}
-      className="relative border-b border-[#0f172a]/12 bg-white md:h-[230vh]"
+      className="relative border-b border-[#0f172a]/12 bg-white md:h-[250vh]"
     >
-      <div className="w-full px-6 py-16 sm:px-12 lg:px-16 md:sticky md:top-20 md:py-14">
+      <div className="w-full px-6 py-16 sm:px-12 lg:px-16 md:sticky md:top-20 md:py-12">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
@@ -74,7 +74,7 @@ export const ManifestoStickyCards: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3 md:items-start md:pb-44">
+        <div className="mt-10 grid gap-6 md:grid-cols-3 md:items-start md:pb-24">
           {OPERATING_MANIFESTO.map((item, idx) => {
             const isOn = activeManifestoCard === item.num
             const yMotion =
@@ -92,31 +92,42 @@ export const ManifestoStickyCards: React.FC = () => {
                     setActiveManifestoCard(isOn ? null : item.num)
                   }
                 }}
-                className={`nw-card group relative min-h-[360px] cursor-pointer select-none will-change-transform ${
+                className={`nw-card group relative min-h-[470px] sm:min-h-[500px] cursor-pointer select-none will-change-transform ${
                   isOn ? 'is-on' : ''
                 }`}
               >
-                {/* Shared Live Lottie Animation (sits above both base & fill faces) */}
-                <div className="pointer-events-none relative z-20 flex flex-col items-center pt-10 pb-2">
-                  <ManifestoIcon3D index={idx} />
+                {/* Shared Live Lottie Animation with Subtle Cyan Stage Glow */}
+                <div className="pointer-events-none relative z-20 flex flex-col items-center pt-14 pb-4">
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-12 h-36 w-36 rounded-full bg-[#00dffc]/15 blur-2xl"
+                  />
+                  <div className="relative z-10">
+                    <ManifestoIcon3D index={idx} />
+                  </div>
                 </div>
 
-                {/* Base Face (Deep Navy with subtle Cyan border & notched corner badge) */}
-                <div className="nw-card-face nw-card-base absolute inset-0 flex flex-col justify-between rounded-[20px] border border-[#00dffc]/40 bg-[#0f172a] p-7 text-white">
-                  <div className="flex items-start justify-between">
-                    <span className="-ml-7 -mt-7 flex h-12 w-20 items-center justify-center rounded-br-[18px] border-b border-r border-[#00dffc]/40 font-mono text-sm font-semibold text-[#00dffc]">
+                {/* Base Face (Deep Navy with subtle Cyan border, tech grid & notched badge) */}
+                <div className="nw-card-face nw-card-base absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#00dffc]/35 bg-[#0f172a] p-8 text-white shadow-[0_18px_48px_rgba(15,23,42,0.16)]">
+                  <div className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-30" />
+
+                  <div className="relative z-10 flex items-start justify-between">
+                    <span className="-ml-8 -mt-8 flex h-13 w-22 items-center justify-center rounded-br-[20px] border-b border-r border-[#00dffc]/35 bg-[#0b1120]/70 font-mono text-sm font-semibold text-[#00dffc]">
                       /{item.num}
                     </span>
                     <PixelGridIcon variant="cyan" />
                   </div>
 
-                  <div className="mt-44 text-center">
-                    <h3 className="text-2xl font-bold tracking-tight text-white">
+                  <div className="relative z-10 mt-auto pb-5 text-center">
+                    <h3 className="text-2xl font-bold tracking-tight text-white sm:text-[26px]">
                       {item.title}
                     </h3>
+                    <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-white/65">
+                      {item.desc}
+                    </p>
                   </div>
 
-                  <div className="flex items-center justify-center gap-2.5 text-sm font-medium text-[#00dffc]">
+                  <div className="relative z-10 flex items-center justify-center gap-2.5 border-t border-white/10 pt-4 text-sm font-medium text-[#00dffc]">
                     <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#00dffc] text-[#0f172a]">
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
@@ -124,28 +135,28 @@ export const ManifestoStickyCards: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Fill Face (Electric Cyan fill crossfade on hover/tap, revealing description) */}
+                {/* Fill Face (Electric Cyan fill crossfade on hover/tap) */}
                 <div
                   aria-hidden="true"
-                  className="nw-card-face nw-card-fill absolute inset-0 flex flex-col justify-between rounded-[20px] border border-[#0f172a]/25 bg-[#00dffc] p-7 text-[#0f172a] opacity-0 shadow-2xl shadow-[#00dffc]/20"
+                  className="nw-card-face nw-card-fill absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#0f172a]/25 bg-[#00dffc] p-8 text-[#0f172a] opacity-0 shadow-2xl shadow-[#00dffc]/25"
                 >
-                  <div className="flex items-start justify-between">
-                    <span className="-ml-7 -mt-7 flex h-12 w-20 items-center justify-center rounded-br-[18px] border-b border-r border-[#0f172a]/40 font-mono text-sm font-semibold text-[#0f172a]">
+                  <div className="relative z-10 flex items-start justify-between">
+                    <span className="-ml-8 -mt-8 flex h-13 w-22 items-center justify-center rounded-br-[20px] border-b border-r border-[#0f172a]/35 font-mono text-sm font-semibold text-[#0f172a]">
                       /{item.num}
                     </span>
                     <PixelGridIcon variant="dark" />
                   </div>
 
-                  <div className="mt-40 text-center">
-                    <h3 className="text-2xl font-bold tracking-tight text-[#0f172a]">
+                  <div className="relative z-10 mt-auto pb-5 text-center">
+                    <h3 className="text-2xl font-bold tracking-tight text-[#0f172a] sm:text-[26px]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#0f172a]/85">
+                    <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-[#0f172a]/85">
                       {item.desc}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-[#0f172a]">
+                  <div className="relative z-10 flex items-center justify-center gap-2.5 border-t border-[#0f172a]/15 pt-4 text-sm font-semibold text-[#0f172a]">
                     <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0f172a] text-[#00dffc]">
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>

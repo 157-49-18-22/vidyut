@@ -36,6 +36,7 @@ import { TransformationStaircase } from '../components/TransformationStaircase'
 import { AgentsTimeline } from '../components/AgentsTimeline'
 import LightTunnel from '../components/LightTunnel'
 import Threads from '../components/Threads'
+import { FrameworkLayerVisual } from '../components/FrameworkLayerVisual'
 
 const MARQUEE_PILLARS = [
   'ARTIFICIAL INTELLIGENCE',
@@ -44,15 +45,6 @@ const MARQUEE_PILLARS = [
   'ENTERPRISE SYSTEMS',
   'SOLAR IMAGE VAULT',
   'PREDICTIVE ANALYTICS',
-]
-
-const ISO_NODES = [
-  { x: 300, y: 72, activeLayer: 0 },
-  { x: 240, y: 106.6, activeLayer: 1 },
-  { x: 360, y: 106.6, activeLayer: 1 },
-  { x: 180, y: 141.2, activeLayer: 2 },
-  { x: 300, y: 141.2, activeLayer: 2 },
-  { x: 420, y: 141.2, activeLayer: 2 },
 ]
 
 const SECURITY_ITEMS = [
@@ -301,66 +293,7 @@ export const HomePage: React.FC = () => {
                         {layer.desc}
                       </p>
                     </div>
-                    <div className="relative h-56 overflow-hidden border-t border-[#0f172a]/10 bg-[#F4F7FA]">
-                      <svg
-                        viewBox="0 0 600 220"
-                        className="h-full w-full"
-                        preserveAspectRatio="xMidYMid slice"
-                        aria-hidden="true"
-                      >
-                        <defs>
-                          <pattern
-                            id={`iso-grid-${index}`}
-                            width="60"
-                            height="34.6"
-                            patternUnits="userSpaceOnUse"
-                          >
-                            <path
-                              d="M30 0 L60 17.3 L30 34.6 L0 17.3 Z"
-                              fill="none"
-                              stroke="#0f172a"
-                              strokeOpacity="0.08"
-                              strokeWidth="1"
-                            />
-                          </pattern>
-                        </defs>
-                        <rect width="600" height="220" fill={`url(#iso-grid-${index})`} />
-                        {ISO_NODES.map((node) => {
-                          const active = node.activeLayer === index
-                          return (
-                            <g key={`${node.x}-${node.y}`}>
-                              <polygon
-                                points={`${node.x},${node.y - 22} ${node.x + 38},${node.y} ${node.x},${node.y + 22} ${node.x - 38},${node.y}`}
-                                fill={active ? '#00dffc' : '#FFFFFF'}
-                                fillOpacity={active ? 0.22 : 0.85}
-                                stroke={active ? '#028aa5' : '#0f172a'}
-                                strokeOpacity={active ? 0.55 : 0.14}
-                                strokeWidth="1.2"
-                              />
-                              <polygon
-                                points={`${node.x - 38},${node.y} ${node.x},${node.y + 22} ${node.x},${node.y + 44} ${node.x - 38},${node.y + 22}`}
-                                fill={active ? '#00dffc' : '#E6ECF2'}
-                                fillOpacity={active ? 0.16 : 0.7}
-                                stroke={active ? '#028aa5' : '#0f172a'}
-                                strokeOpacity={active ? 0.45 : 0.12}
-                                strokeWidth="1.2"
-                              />
-                              <polygon
-                                points={`${node.x},${node.y + 22} ${node.x + 38},${node.y} ${node.x + 38},${node.y + 22} ${node.x},${node.y + 44}`}
-                                fill={active ? '#028aa5' : '#D9E2EC'}
-                                fillOpacity={active ? 0.2 : 0.65}
-                                stroke={active ? '#028aa5' : '#0f172a'}
-                                strokeOpacity={active ? 0.45 : 0.12}
-                                strokeWidth="1.2"
-                              />
-                              {active && (
-                                <circle cx={node.x} cy={node.y} r="4" fill="#00dffc" />
-                              )}
-                            </g>
-                          )
-                        })}
-                      </svg>
-                    </div>
+                    <FrameworkLayerVisual index={index} />
                   </div>
                 )
               })}
