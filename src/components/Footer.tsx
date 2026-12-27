@@ -1,283 +1,289 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { SITE } from '../data/content'
 import { VidyutekLogo } from './Logo'
 
-export const Footer: React.FC = () => {
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
+const INTEREST_OPTIONS = [
+  'ARTIFICIAL INTELLIGENCE',
+  'CLOUD',
+  'AUTOMATION',
+  'ENTERPRISE SOLUTIONS',
+  'SOLAR IMAGE VAULT',
+  'OTHER',
+]
 
-  const handleSubscribe = (e: React.FormEvent) => {
+const SCOPE_OPTIONS = [
+  'DISCOVERY',
+  'PILOT / POC',
+  'FULL DEPLOYMENT',
+  'MANAGED CLOUD',
+  'NOT SURE YET',
+]
+
+export const Footer: React.FC = () => {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [selectedInterests, setSelectedInterests] = useState<string[]>([
+    'ARTIFICIAL INTELLIGENCE',
+  ])
+  const [selectedScope, setSelectedScope] = useState<string>('PILOT / POC')
+  const [submitted, setSubmitted] = useState(false)
+
+  const toggleInterest = (item: string) => {
+    setSelectedInterests((prev) =>
+      prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
+    )
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email.trim()) return
-    setSubscribed(true)
-    setEmail('')
+    if (!name.trim() || !email.trim()) return
+    setSubmitted(true)
   }
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b1120] text-white">
-      <div className="pointer-events-none absolute inset-0 bg-tech-grid-dark opacity-35" />
+      {/* Full-Bleed 3D Atmospheric Background Image */}
+      <img
+        src="/footer-3d-bloom.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-75"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b1120]/75 via-[#0f172a]/55 to-[#0b1120]/90"
+      />
 
-      <div className="relative w-full">
-        {/* Top Row: Brand, Navigation Links & Newsletter (Shipcraft Layout) */}
-        <div className="grid gap-10 px-6 pt-16 pb-10 sm:px-12 lg:grid-cols-12">
-          {/* Brand */}
-          <div className="space-y-4 lg:col-span-3">
-            <Link to="/">
+      <div className="relative z-10 w-full px-6 pt-20 pb-14 sm:px-12 lg:px-16">
+        {/* Top Split: "Let's connect" + Frosted Glass Inquiry Card */}
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          {/* Left Hero Prompt */}
+          <div className="space-y-6 lg:col-span-5">
+            <Link to="/" className="inline-block">
               <VidyutekLogo className="h-8 w-8" showWordmark dark />
             </Link>
-            <p className="text-sm leading-relaxed text-white/60 max-w-xs">
-              {SITE.positioning}
+
+            <h2 className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+              Let&apos;s connect
+            </h2>
+
+            <p className="max-w-md text-xs font-medium uppercase leading-relaxed tracking-[0.12em] text-white/80 sm:text-sm">
+              From one workflow to the whole enterprise, let&apos;s turn
+              opportunities into measurable outcomes.
             </p>
-            <div className="pt-2 flex items-center gap-2.5">
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 font-mono text-xs font-bold text-[#00dffc] transition hover:border-[#00dffc] hover:bg-[#00dffc] hover:text-[#0f172a]"
+
+            <div className="pt-2">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-4 rounded-full bg-white py-2 pl-6 pr-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#0f172a] shadow-lg transition hover:bg-[#00dffc]"
               >
-                in
-              </a>
+                <span>Send a Mail</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0f172a] text-white transition-transform group-hover:rotate-45">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
             </div>
           </div>
 
-          {/* Link Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-5">
-            <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
-                Solutions
-              </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-                <li><Link to="/solutions" className="hover:text-[#00dffc] transition">Services Overview</Link></li>
-                <li><Link to="/solutions/ai" className="hover:text-[#00dffc] transition">Artificial Intelligence</Link></li>
-                <li><Link to="/solutions/cloud" className="hover:text-[#00dffc] transition">Cloud</Link></li>
-                <li><Link to="/solutions/automation" className="hover:text-[#00dffc] transition">Automation</Link></li>
-                <li><Link to="/solutions/enterprise" className="hover:text-[#00dffc] transition">Enterprise Solutions</Link></li>
-              </ul>
-            </div>
+          {/* Right Frosted Glass Form Card */}
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl border border-white/15 bg-[#0f172a]/55 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-9">
+              {submitted ? (
+                <div className="flex min-h-[320px] flex-col items-center justify-center space-y-4 text-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#00dffc] text-[#0f172a]">
+                    <Check className="h-6 w-6" />
+                  </span>
+                  <h3 className="text-2xl font-bold text-white">
+                    Thank you, {name}.
+                  </h3>
+                  <p className="max-w-md text-sm text-white/75">
+                    We&apos;ve received your inquiry for{' '}
+                    <span className="text-[#00dffc]">
+                      {selectedInterests.join(', ') || 'Enterprise Solutions'}
+                    </span>{' '}
+                    ({selectedScope}). Our team will reach out to {email}{' '}
+                    shortly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false)
+                      setName('')
+                      setEmail('')
+                    }}
+                    className="mt-2 rounded-full border border-white/25 px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#00dffc] hover:text-[#00dffc]"
+                  >
+                    Send Another Request
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Contact Info */}
+                  <div>
+                    <div className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
+                      Contact Info*
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="YOUR NAME*"
+                        className="w-full rounded-full border border-white/20 bg-white/[0.04] px-5 py-3 text-xs font-medium tracking-wider text-white placeholder:text-white/50 focus:border-[#00dffc] focus:outline-none"
+                      />
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="YOUR E-MAIL*"
+                        className="w-full rounded-full border border-white/20 bg-white/[0.04] px-5 py-3 text-xs font-medium tracking-wider text-white placeholder:text-white/50 focus:border-[#00dffc] focus:outline-none"
+                      />
+                    </div>
+                  </div>
 
-            <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
-                Products
-              </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-                <li><Link to="/products/solar-image-vault" className="hover:text-[#00dffc] transition">Solar Image Vault</Link></li>
-                <li><Link to="/industries" className="hover:text-[#00dffc] transition">Industries</Link></li>
-                <li><Link to="/work" className="hover:text-[#00dffc] transition">Our Work</Link></li>
-              </ul>
-            </div>
+                  {/* Interested In */}
+                  <div>
+                    <div className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
+                      You Are Interested In*
+                    </div>
+                    <div className="flex flex-wrap gap-2.5">
+                      {INTEREST_OPTIONS.map((option) => {
+                        const active = selectedInterests.includes(option)
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => toggleInterest(option)}
+                            className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-wider transition ${active
+                              ? 'border-[#00dffc] bg-[#00dffc]/20 text-[#00dffc]'
+                              : 'border-white/20 bg-white/[0.03] text-white/80 hover:border-white/45 hover:text-white'
+                              }`}
+                          >
+                            {option}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
 
-            <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
-                Company
-              </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-                <li><Link to="/about" className="hover:text-[#00dffc] transition">About Us</Link></li>
-                <li><Link to="/careers" className="hover:text-[#00dffc] transition">Careers</Link></li>
-                <li><Link to="/contact" className="hover:text-[#00dffc] transition">Contact Sales</Link></li>
-              </ul>
-            </div>
+                  {/* Scope / Stage */}
+                  <div>
+                    <div className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
+                      Project Scope*
+                    </div>
+                    <div className="flex flex-wrap gap-2.5">
+                      {SCOPE_OPTIONS.map((scope) => {
+                        const active = selectedScope === scope
+                        return (
+                          <button
+                            key={scope}
+                            type="button"
+                            onClick={() => setSelectedScope(scope)}
+                            className={`rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-wider transition ${active
+                              ? 'border-[#00dffc] bg-[#00dffc]/20 text-[#00dffc]'
+                              : 'border-white/20 bg-white/[0.03] text-white/80 hover:border-white/45 hover:text-white'
+                              }`}
+                          >
+                            {scope}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
 
-            <div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
-                Resources
-              </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-                <li><Link to="/insights" className="hover:text-[#00dffc] transition">Blog &amp; Insights</Link></li>
-                <li><Link to="/faqs" className="hover:text-[#00dffc] transition">FAQs</Link></li>
-                <li><Link to="/legal/privacy" className="hover:text-[#00dffc] transition">Privacy Policy</Link></li>
-                <li><Link to="/legal/terms" className="hover:text-[#00dffc] transition">Terms of Use</Link></li>
-              </ul>
+                  {/* Submit Pill Button */}
+                  <button
+                    type="submit"
+                    className="w-full rounded-full bg-gradient-to-r from-white via-[#e2f8fc] to-white py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#0f172a] shadow-lg transition hover:from-[#00dffc] hover:via-[#7CEBFF] hover:to-[#00dffc]"
+                  >
+                    Start a Journey
+                  </button>
+                </form>
+              )}
             </div>
-          </div>
-
-          {/* Newsletter Box (Shipcraft pill style) */}
-          <div className="lg:col-span-4">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[#00dffc]">
-              Newsletter
-            </div>
-            <p className="mt-1.5 text-lg font-semibold text-white">
-              {SITE.newsletterLine}
-            </p>
-            {subscribed ? (
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#00dffc]/40 bg-[#00dffc]/10 p-3.5 text-sm text-[#00dffc]">
-                <Check className="h-4 w-4" />
-                <span>Subscribed. We will keep it useful.</span>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="mt-4 flex items-center rounded-xl border border-white/15 bg-[#0f172a] p-1.5 focus-within:border-[#00dffc]"
-              >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  className="w-full bg-transparent px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="flex h-10 w-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#00dffc] to-[#028aa5] text-[#0f172a] transition hover:brightness-110"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </form>
-            )}
-            <p className="mt-2.5 text-xs text-white/40">
-              Practical field notes. No spam.
-            </p>
           </div>
         </div>
 
-        {/* ENTERPRISE NEURAL CIRCUIT & TELEMETRY STAGE + OVERSIZED WATERMARK */}
-        <div className="relative mt-4 flex min-h-[260px] sm:min-h-[320px] lg:min-h-[360px] w-full flex-col items-center justify-center overflow-hidden pt-4">
-          {/* Oversized Vidyutek Watermark */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-[-14%] z-0 select-none text-center font-sans text-[19vw] sm:text-[17vw] lg:text-[210px] font-bold leading-none tracking-tighter text-[#028aa5]/22"
-          >
-            Vidyutek
+        {/* Bottom Divider & Footer Directory */}
+        <div className="mt-16 border-t border-white/15 pt-12">
+          <div className="grid gap-10 lg:grid-cols-12">
+            {/* Left Keep in Touch */}
+            <div className="space-y-4 lg:col-span-5">
+              <div className="text-xl font-semibold text-white">
+                Keep in touch
+              </div>
+              <a
+                href="mailto:contact@vidyutek.in"
+                className="block text-sm text-white/75 transition hover:text-[#00dffc]"
+              >
+                contact@vidyutek.in
+              </a>
+              <div className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white/85">
+                <span className="h-2 w-2 rounded-full bg-[#00dffc]" />
+                <span>{SITE.tagline}</span>
+              </div>
+              <p className="max-w-sm pt-1 text-xs leading-relaxed text-white/55">
+                {SITE.positioning}
+              </p>
+            </div>
+
+            {/* Right Clean Link Columns */}
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
+              <div>
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                  Solutions
+                </div>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  <li><Link to="/solutions" className="hover:text-[#00dffc] transition">Services Overview</Link></li>
+                  <li><Link to="/solutions/ai" className="hover:text-[#00dffc] transition">Artificial Intelligence</Link></li>
+                  <li><Link to="/solutions/cloud" className="hover:text-[#00dffc] transition">Cloud</Link></li>
+                  <li><Link to="/solutions/automation" className="hover:text-[#00dffc] transition">Automation</Link></li>
+                  <li><Link to="/solutions/enterprise" className="hover:text-[#00dffc] transition">Enterprise Solutions</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                  Products
+                </div>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  <li><Link to="/products/solar-image-vault" className="hover:text-[#00dffc] transition">Solar Image Vault</Link></li>
+                  <li><Link to="/industries" className="hover:text-[#00dffc] transition">Industries</Link></li>
+                  <li><Link to="/work" className="hover:text-[#00dffc] transition">Our Work</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                  Company
+                </div>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  <li><Link to="/about" className="hover:text-[#00dffc] transition">About Us</Link></li>
+                  <li><Link to="/careers" className="hover:text-[#00dffc] transition">Careers</Link></li>
+                  <li><Link to="/contact" className="hover:text-[#00dffc] transition">Contact Sales</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white/45">
+                  Resources
+                </div>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  <li><Link to="/insights" className="hover:text-[#00dffc] transition">Blog &amp; Insights</Link></li>
+                  <li><Link to="/faqs" className="hover:text-[#00dffc] transition">FAQs</Link></li>
+                  <li><Link to="/legal/privacy" className="hover:text-[#00dffc] transition">Privacy Policy</Link></li>
+                  <li><Link to="/legal/terms" className="hover:text-[#00dffc] transition">Terms of Use</Link></li>
+                </ul>
+              </div>
+            </div>
           </div>
 
-          {/* Animated Enterprise Data-Bus SVG Constellation */}
-          <svg
-            viewBox="0 0 1200 320"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-          >
-            <defs>
-              <linearGradient id="footer-bus-left" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#00dffc" stopOpacity="0" />
-                <stop offset="65%" stopColor="#00dffc" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#7CEBFF" stopOpacity="0.85" />
-              </linearGradient>
-              <linearGradient id="footer-bus-right" x1="100%" y1="0%" x2="0%" y2="0%">
-                <stop offset="0%" stopColor="#00dffc" stopOpacity="0" />
-                <stop offset="65%" stopColor="#00dffc" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#7CEBFF" stopOpacity="0.85" />
-              </linearGradient>
-            </defs>
-
-            {/* Left Incoming Enterprise Traces */}
-            {[
-              'M 0 70 H 320 L 410 140 H 540',
-              'M 0 160 H 530',
-              'M 0 250 H 320 L 410 180 H 540',
-            ].map((d, idx) => (
-              <g key={`left-${idx}`}>
-                <path
-                  d={d}
-                  fill="none"
-                  stroke="url(#footer-bus-left)"
-                  strokeWidth="1.5"
-                />
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="#7CEBFF"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeDasharray="24 220"
-                  animate={{ strokeDashoffset: [244, 0] }}
-                  transition={{
-                    duration: 3.4 + idx * 0.5,
-                    repeat: Infinity,
-                    ease: 'linear',
-                    delay: idx * 0.6,
-                  }}
-                />
-              </g>
-            ))}
-
-            {/* Right Outgoing Execution Traces */}
-            {[
-              'M 1200 70 H 880 L 790 140 H 660',
-              'M 1200 160 H 670',
-              'M 1200 250 H 880 L 790 180 H 660',
-            ].map((d, idx) => (
-              <g key={`right-${idx}`}>
-                <path
-                  d={d}
-                  fill="none"
-                  stroke="url(#footer-bus-right)"
-                  strokeWidth="1.5"
-                />
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="#00dffc"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeDasharray="24 220"
-                  animate={{ strokeDashoffset: [244, 0] }}
-                  transition={{
-                    duration: 3.4 + idx * 0.5,
-                    repeat: Infinity,
-                    ease: 'linear',
-                    delay: idx * 0.6 + 0.3,
-                  }}
-                />
-              </g>
-            ))}
-
-            {/* Center Rotating Orbit Rings */}
-            <motion.circle
-              cx="600"
-              cy="160"
-              r="76"
-              fill="none"
-              stroke="#00dffc"
-              strokeOpacity="0.28"
-              strokeWidth="1"
-              strokeDasharray="6 8"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-              style={{ transformOrigin: '600px 160px' }}
-            />
-            <motion.circle
-              cx="600"
-              cy="160"
-              r="102"
-              fill="none"
-              stroke="#028aa5"
-              strokeOpacity="0.32"
-              strokeWidth="1"
-              strokeDasharray="12 14"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
-              style={{ transformOrigin: '600px 160px' }}
-            />
-          </svg>
-
-          {/* Subtle Cyan Core Glow */}
-          <motion.div
-            animate={{ scale: [0.9, 1.15, 0.9], opacity: [0.3, 0.6, 0.3] }}
-            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(0, 223, 252,0.45) 0%, rgba(2, 138, 165,0.12) 65%, transparent 100%)',
-            }}
-          />
-
-          {/* Center Core Emblem, Copyright & Tagline */}
-          <div className="relative z-20 flex flex-col items-center px-4 text-center">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[#00dffc]/35 bg-[#0f172a]/90 shadow-[0_0_24px_rgba(0, 223, 252,0.22)]">
-              <VidyutekLogo className="h-6 w-6" showWordmark={false} dark />
-            </div>
-            <div className="font-mono text-xs text-white/60">
-              © {new Date().getFullYear()} {SITE.name}
-            </div>
-            <div className="mt-1 text-xs sm:text-sm font-medium text-white/85">
-              {SITE.tagline}
-            </div>
+          <div className="mt-12 text-xs text-white/45">
+            © {new Date().getFullYear()} {SITE.name}. All Rights Reserved.
           </div>
         </div>
       </div>
