@@ -1,7 +1,14 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useState } from 'react'
+import lottie, { type AnimationItem } from 'lottie-web'
 import { OPERATING_MANIFESTO } from '../data/content'
 import { Reveal, SectionEyebrow } from './MotionPrimitives'
 import FlexCarousel, { type FlexCarouselItem } from './FlexCarousel'
+
+const LOTTIE_PATHS = [
+  '/robot-animation.json',
+  '/bot-phone-animation.json',
+  '/improve-animation.json',
+] as const
 
 function wrapLines(
   ctx: CanvasRenderingContext2D,
@@ -24,33 +31,33 @@ function wrapLines(
   return lines
 }
 
-function buildManifestoCardImage(
+function createBaseCardCanvas(
   item: (typeof OPERATING_MANIFESTO)[number],
   idx: number
-): string {
+): HTMLCanvasElement {
   const w = 780
   const h = 920
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
   const ctx = canvas.getContext('2d')
-  if (!ctx) return ''
+  if (!ctx) return canvas
 
   const isCyanCard = idx === 1
   const bg = isCyanCard ? '#00dffc' : '#0f172a'
   const fg = isCyanCard ? '#0f172a' : '#ffffff'
-  const subFg = isCyanCard ? 'rgba(15, 23, 42, 0.82)' : 'rgba(255, 255, 255, 0.72)'
+  const subFg = isCyanCard ? 'rgba(15, 23, 42, 0.84)' : 'rgba(255, 255, 255, 0.72)'
   const accent = isCyanCard ? '#0f172a' : '#00dffc'
   const border = isCyanCard ? 'rgba(15, 23, 42, 0.25)' : 'rgba(0, 223, 252, 0.4)'
 
-  // Background
+  // Card Background
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, w, h)
 
-  // Subtle ambient radial glow
+  // Subtle ambient radial glow behind Lottie
   const grad = ctx.createRadialGradient(w * 0.5, h * 0.34, 20, w * 0.5, h * 0.34, 340)
   if (isCyanCard) {
-    grad.addColorStop(0, 'rgba(255, 255, 255, 0.35)')
+    grad.addColorStop(0, 'rgba(255, 255, 255, 0.38)')
     grad.addColorStop(1, 'rgba(0, 223, 252, 0)')
   } else {
     grad.addColorStop(0, 'rgba(0, 223, 252, 0.18)')
@@ -81,7 +88,7 @@ function buildManifestoCardImage(
   const gap = 5
   const cells = [
     [0, 0, accent],
-    [1, 0, isCyanCard ? '#028aa5' : '#028aa5'],
+    [1, 0, '#028aa5'],
     [0, 1, isCyanCard ? 'rgba(15,23,42,0.25)' : 'rgba(255,255,255,0.22)'],
     [1, 1, accent],
   ] as const
@@ -90,89 +97,14 @@ function buildManifestoCardImage(
     ctx.fillRect(gx + cx * (cell + gap), gy + cy * (cell + gap), cell, cell)
   }
 
-  // Center Graphic Illustration per card
-  const centerX = w / 2
-  const centerY = 335
-  ctx.save()
-  if (idx === 0) {
-    // 01: Concentric Radar Rings + Signal Core
-    for (let r = 135; r >= 45; r -= 30) {
-      ctx.beginPath()
-      ctx.arc(centerX, centerY, r, 0, Math.PI * 2)
-      ctx.strokeStyle = `rgba(0, 223, 252, ${0.18 + (135 - r) * 0.004})`
-      ctx.lineWidth = 2.5
-      ctx.stroke()
-    }
-    ctx.beginPath()
-    ctx.arc(centerX, centerY, 20, 0, Math.PI * 2)
-    ctx.fillStyle = '#00dffc'
-    ctx.fill()
-    // Orbiting nodes
-    const pts = [
-      [centerX - 88, centerY - 56],
-      [centerX + 94, centerY - 36],
-      [centerX + 42, centerY + 95],
-    ]
-    for (const [px, py] of pts) {
-      ctx.beginPath()
-      ctx.moveTo(centerX, centerY)
-      ctx.lineTo(px, py)
-      ctx.strokeStyle = 'rgba(0, 223, 252, 0.4)'
-      ctx.lineWidth = 2
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.arc(px, py, 9, 0, Math.PI * 2)
-      ctx.fillStyle = '#ffffff'
-      ctx.fill()
-    }
-  } else if (idx === 1) {
-    // 02: Stacked Intelligence Layers
-    const layers = [-52, 0, 52]
-    layers.forEach((dy, lIdx) => {
-      const y = centerY + dy
-      ctx.beginPath()
-      ctx.moveTo(centerX, y - 34)
-      ctx.lineTo(centerX + 115, y)
-      ctx.lineTo(centerX, y + 34)
-      ctx.lineTo(centerX - 115, y)
-      ctx.closePath()
-      ctx.fillStyle = lIdx === 0 ? '#0f172a' : lIdx === 1 ? '#028aa5' : 'rgba(15, 23, 42, 0.72)'
-      ctx.fill()
-      ctx.strokeStyle = '#ffffff'
-      ctx.lineWidth = 2
-      ctx.stroke()
-    })
-  } else {
-    // 03: Ascending Growth Bars + Trend Arrow
-    const bars = [
-      { x: centerX - 115, h: 60 },
-      { x: centerX - 45, h: 95 },
-      { x: centerX + 25, h: 135 },
-      { x: centerX + 95, h: 175 },
-    ]
-    const baseLine = centerY + 95
-    bars.forEach((b, bIdx) => {
-      ctx.fillStyle = bIdx === 3 ? '#00dffc' : 'rgba(0, 223, 252, 0.55)'
-      ctx.fillRect(b.x - 22, baseLine - b.h, 44, b.h)
-    })
-    ctx.beginPath()
-    ctx.moveTo(centerX - 125, centerY + 10)
-    ctx.lineTo(centerX - 35, centerY - 25)
-    ctx.lineTo(centerX + 35, centerY - 12)
-    ctx.lineTo(centerX + 115, centerY - 105)
-    ctx.strokeStyle = '#ffffff'
-    ctx.lineWidth = 5
-    ctx.stroke()
-  }
-  ctx.restore()
-
   // Title
+  const centerX = w / 2
   ctx.fillStyle = fg
   ctx.font = '700 44px "Nexa", "Helvetica Neue", sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'top'
   const titleLines = wrapLines(ctx, item.title, w - 120)
-  let ty = 540
+  let ty = 545
   for (const line of titleLines) {
     ctx.fillText(line, centerX, ty)
     ty += 52
@@ -202,19 +134,86 @@ function buildManifestoCardImage(
   ctx.textBaseline = 'middle'
   ctx.fillText(`[  ${item.tag}  ]`, centerX, h - 55)
 
-  return canvas.toDataURL('image/png')
+  return canvas
 }
 
 export const ManifestoStickyCards: React.FC = () => {
-  const carouselItems = useMemo<FlexCarouselItem[]>(() => {
-    const built = OPERATING_MANIFESTO.map((item, idx) => ({
-      src: buildManifestoCardImage(item, idx),
-      alt: item.title,
-      title: `/${item.num} — ${item.title}`,
-      subtitle: item.tag,
-    }))
-    // Duplicate sequence so the infinite WebGL liquid carousel always fills both edges
-    return [...built, ...built]
+  const [carouselItems, setCarouselItems] = useState<FlexCarouselItem[]>([])
+
+  useEffect(() => {
+    const anims: AnimationItem[] = []
+    const hostDivs: HTMLDivElement[] = []
+
+    const built = OPERATING_MANIFESTO.map((item, idx) => {
+      const baseCanvas = createBaseCardCanvas(item, idx)
+      const compositeCanvas = document.createElement('canvas')
+      compositeCanvas.width = baseCanvas.width
+      compositeCanvas.height = baseCanvas.height
+      const compCtx = compositeCanvas.getContext('2d')
+      compCtx?.drawImage(baseCanvas, 0, 0)
+
+      // Keep container inside viewport with opacity 0 so browser/Lottie always paints canvas frames
+      const host = document.createElement('div')
+      host.style.position = 'fixed'
+      host.style.left = '0px'
+      host.style.top = '0px'
+      host.style.width = '540px'
+      host.style.height = '380px'
+      host.style.opacity = '0'
+      host.style.zIndex = '-50'
+      host.style.pointerEvents = 'none'
+      document.body.appendChild(host)
+      hostDivs.push(host)
+
+      const anim = lottie.loadAnimation({
+        container: host,
+        renderer: 'canvas',
+        loop: true,
+        autoplay: true,
+        path: LOTTIE_PATHS[idx] ?? LOTTIE_PATHS[0],
+        rendererSettings: {
+          preserveAspectRatio: 'xMidYMid meet',
+          clearCanvas: true,
+        },
+      })
+      anims.push(anim)
+
+      const drawFrame = () => {
+        if (!compCtx) return
+        compCtx.drawImage(baseCanvas, 0, 0)
+        const lottieCanvas = host.querySelector('canvas')
+        if (lottieCanvas && lottieCanvas.width > 0 && lottieCanvas.height > 0) {
+          const maxW = 560
+          const maxH = 380
+          const ratio = Math.min(maxW / lottieCanvas.width, maxH / lottieCanvas.height)
+          const dw = lottieCanvas.width * ratio
+          const dh = lottieCanvas.height * ratio
+          const dx = (compositeCanvas.width - dw) / 2
+          const dy = 115 + (maxH - dh) / 2
+          compCtx.drawImage(lottieCanvas, dx, dy, dw, dh)
+        }
+      }
+
+      anim.addEventListener('DOMLoaded', drawFrame)
+      anim.addEventListener('loaded_images', drawFrame)
+      anim.addEventListener('drawnFrame', drawFrame)
+      anim.addEventListener('enterFrame', drawFrame)
+
+      return {
+        src: `live-lottie-${idx}`,
+        canvas: compositeCanvas,
+        alt: item.title,
+        title: `/${item.num} — ${item.title}`,
+        subtitle: item.tag,
+      } satisfies FlexCarouselItem
+    })
+
+    setCarouselItems(built)
+
+    return () => {
+      anims.forEach((a) => a.destroy())
+      hostDivs.forEach((d) => d.remove())
+    }
   }, [])
 
   return (
@@ -240,33 +239,35 @@ export const ManifestoStickyCards: React.FC = () => {
         </div>
       </div>
 
-      {/* Liquid-Glass WebGL FlexCarousel */}
-      <div className="relative h-[560px] w-full pb-8">
-        <FlexCarousel
-          items={carouselItems}
-          preset="liquid"
-          intro="rise"
-          cardHeight={0.62}
-          gap={16}
-          squeeze={0.2}
-          focusOnClick
-          captions
-          fit="natural"
-          radius={18}
-          lensWidth={0.74}
-          lensHeight={1.18}
-          tilt={62}
-          roundness={1}
-          bend={0.34}
-          reach={0.38}
-          curl="twist"
-          dispersion={0.45}
-          liquid={0}
-          followCursor={false}
-          autoplay={false}
-          interval={4}
-          captureWheel
-        />
+      {/* Liquid-Glass WebGL FlexCarousel with Live Lottie Animations */}
+      <div className="relative h-[610px] w-full pb-6">
+        {carouselItems.length > 0 && (
+          <FlexCarousel
+            items={carouselItems}
+            preset="liquid"
+            intro="rise"
+            cardHeight={0.62}
+            gap={16}
+            squeeze={0.2}
+            focusOnClick
+            captions
+            fit="natural"
+            radius={18}
+            lensWidth={0.74}
+            lensHeight={1.18}
+            tilt={62}
+            roundness={1}
+            bend={0.34}
+            reach={0.38}
+            curl="twist"
+            dispersion={0.45}
+            liquid={0}
+            followCursor={false}
+            autoplay={false}
+            interval={4}
+            captureWheel
+          />
+        )}
       </div>
     </section>
   )

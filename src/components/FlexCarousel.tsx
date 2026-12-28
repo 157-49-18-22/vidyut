@@ -4,6 +4,7 @@ import './FlexCarousel.css';
 
 export interface FlexCarouselItem {
   src: string;
+  canvas?: HTMLCanvasElement;
   alt?: string;
   title?: string;
   subtitle?: string;
@@ -308,7 +309,11 @@ const FlexCarousel: React.FC<FlexCarouselProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<Settings | null>(null);
   const itemsRef = useRef(items);
-  const engineRef = useRef<{ wake: () => void; setItems: (next: FlexCarouselItem[]) => void } | null>(null);
+  const engineRef = useRef<{
+    wake: () => void;
+    setItems: (next: FlexCarouselItem[]) => void;
+    step: (delta: number) => void;
+  } | null>(null);
   const callbacksRef = useRef({ onChange, onSelect });
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -503,6 +508,32 @@ const FlexCarousel: React.FC<FlexCarouselProps> = ({
     let instances: { index: number; x0: number; x1: number; y0: number; y1: number }[] = [];
 
     const loadSlot = (item: FlexCarouselItem, index: number): Slot => {
+      if (item.canvas) {
+        const liveCanvas = item.canvas;
+        const texture = new Texture(gl, {
+          generateMipmaps: false,
+          minFilter: gl.LINEAR,
+          magFilter: gl.LINEAR,
+        });
+        texture.image = liveCanvas;
+        texture.update();
+        const slot: Slot = {
+          item,
+          index,
+          texture,
+          aspect: (liveCanvas.width || 780) / (liveCanvas.height || 920),
+          loaded: true,
+          failed: false,
+          ready: 1,
+          color: [0.06, 0.09, 0.16],
+          image: [liveCanvas.width || 780, liveCanvas.height || 920],
+          dispose: () => {
+            gl.deleteTexture(texture.texture);
+          },
+        };
+        return slot;
+      }
+
       const texture = new Texture(gl, {
         generateMipmaps: true,
         minFilter: gl.LINEAR_MIPMAP_LINEAR,
@@ -929,6 +960,11 @@ const FlexCarousel: React.FC<FlexCarouselProps> = ({
 
       for (let i = 0; i < n; i++) {
         const slot = slots[i];
+        if (slot.item.canvas) {
+          slot.texture.needsUpdate = true;
+          slot.texture.update();
+          animating = true;
+        }
         if (slot.loaded && slot.ready < 1) {
           slot.ready = Math.min(1, slot.ready + dt / 0.45);
           animating = true;
@@ -1261,6 +1297,15 @@ const FlexCarousel: React.FC<FlexCarouselProps> = ({
         start();
       },
       setItems,
+      step: (delta: number) => {
+        const s = settingsRef.current;
+        if (!s) return;
+        const m = metrics(s);
+        skipIntro();
+        closeFocus();
+        interactedAt = performance.now();
+        step(m, delta);
+      },
     };
 
     resize();
@@ -1307,16 +1352,44 @@ const FlexCarousel: React.FC<FlexCarouselProps> = ({
       tabIndex={0}
     >
       {captions && current && revealed && (
-        <div className="flex-carousel__caption" aria-hidden="true">
-          <span key={active} className="flex-carousel__title">
+        <div className="flex-carousel__caption">
+          <span key={active} className="flex-carousel__title" aria-hidden="true">
             {current.title || current.alt}
             {current.subtitle && <span className="flex-carousel__subtitle">{current.subtitle}</span>}
           </span>
-          <span className="flex-carousel__count" data-hidden={focusOpen ? '' : undefined}>
-            <Digits value={active + 1} />
-            <span className="flex-carousel__slash">/</span>
-            <span>{String(list.length).padStart(2, '0')}</span>
-          </span>
+          <div
+            className="flex-carousel__controls"
+            data-hidden={focusOpen ? '' : undefined}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="flex-carousel__nav-btn"
+              aria-label="Previous card"
+              onClick={() => engineRef.current?.step(-1)}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <span className="flex-carousel__count" aria-hidden="true">
+              <Digits value={active + 1} />
+              <span className="flex-carousel__slash">/</span>
+              <span>{String(list.length).padStart(2, '0')}</span>
+            </span>
+            <button
+              type="button"
+              className="flex-carousel__nav-btn"
+              aria-label="Next card"
+              onClick={() => engineRef.current?.step(1)}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
       )}
       <div className="flex-carousel__live" aria-live="polite" aria-atomic="true">

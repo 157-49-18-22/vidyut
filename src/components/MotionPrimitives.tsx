@@ -63,14 +63,14 @@ export const StaggerItem: React.FC<{
 )
 
 /**
- * Censos-style numbered section eyebrow: `1-- OPERATING MANIFESTO`
+ * Section eyebrow label: `OPERATING MANIFESTO`
  */
 export const SectionEyebrow: React.FC<{
-  index: string
+  index?: string
   label: string
   dark?: boolean
   badge?: boolean
-}> = ({ index, label, dark = false, badge = false }) => (
+}> = ({ label, dark = false, badge = false }) => (
   <div
     className={`mb-5 inline-flex items-center font-mono text-xs uppercase tracking-[0.14em] ${
       badge
@@ -80,8 +80,7 @@ export const SectionEyebrow: React.FC<{
           : 'text-[#028aa5] font-medium'
     }`}
   >
-    <span>{index}--</span>
-    <span className="ml-2">{label}</span>
+    <span>{label}</span>
   </div>
 )
 
