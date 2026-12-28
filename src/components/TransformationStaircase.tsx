@@ -40,9 +40,9 @@ const StaircaseRow: React.FC<{
 
   return (
     <div ref={rowRef} className="border-b border-white/12">
-      <div className="grid grid-cols-1 md:grid-cols-12">
+      <div className="grid grid-cols-1 px-4 md:grid-cols-12 md:px-0">
         <div
-          className={`relative min-h-[240px] sm:min-h-[270px] overflow-hidden border-x border-white/12 bg-[#0b1120]/75 backdrop-blur-[2px] ${colClass}`}
+          className={`relative min-h-[210px] sm:min-h-[270px] overflow-hidden border-x border-white/12 bg-[#0b1120]/75 backdrop-blur-[2px] ${colClass}`}
         >
           {/* Scroll-driven Electric Cyan Fill Layer */}
           <motion.div
@@ -52,7 +52,7 @@ const StaircaseRow: React.FC<{
           />
 
           {/* Card Content */}
-          <div className="relative z-10 flex h-full min-h-[240px] sm:min-h-[270px] flex-col justify-between p-7 sm:p-8">
+          <div className="relative z-10 flex h-full min-h-[210px] sm:min-h-[270px] flex-col justify-between p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span
@@ -123,7 +123,7 @@ export const TransformationStaircase: React.FC = () => {
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b1120]/65 via-transparent to-[#0b1120]/75" />
 
-      <div className="relative w-full px-6 pb-16 sm:px-12 lg:px-16">
+      <div className="relative w-full px-5 pb-12 sm:px-12 sm:pb-16 lg:px-16">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
             <SectionEyebrow index="5" label="TRANSFORMATION PROCESS" badge />

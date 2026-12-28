@@ -139,6 +139,16 @@ function createBaseCardCanvas(
 
 export const ManifestoStickyCards: React.FC = () => {
   const [carouselItems, setCarouselItems] = useState<FlexCarouselItem[]>([])
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  )
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 640)
+    onResize()
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useEffect(() => {
     const anims: AnimationItem[] = []
@@ -218,7 +228,7 @@ export const ManifestoStickyCards: React.FC = () => {
 
   return (
     <section className="relative border-b border-[#0f172a]/12 bg-white">
-      <div className="w-full px-6 pt-20 pb-8 sm:px-12 lg:px-16">
+      <div className="w-full px-5 pt-14 pb-6 sm:px-12 sm:pt-20 sm:pb-8 lg:px-16">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
@@ -240,14 +250,14 @@ export const ManifestoStickyCards: React.FC = () => {
       </div>
 
       {/* Liquid-Glass WebGL FlexCarousel with Live Lottie Animations */}
-      <div className="relative h-[610px] w-full pb-6">
+      <div className="relative h-[520px] sm:h-[610px] w-full pb-4 sm:pb-6">
         {carouselItems.length > 0 && (
           <FlexCarousel
             items={carouselItems}
             preset="liquid"
             intro="rise"
-            cardHeight={0.62}
-            gap={16}
+            cardHeight={isMobile ? 0.56 : 0.62}
+            gap={isMobile ? 12 : 16}
             squeeze={0.2}
             focusOnClick
             captions

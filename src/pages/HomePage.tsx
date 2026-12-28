@@ -68,7 +68,7 @@ export const HomePage: React.FC = () => {
     <div className="bg-white">
       {/* 1-- HERO */}
       <section className="relative overflow-hidden border-b border-[#0f172a]/12 bg-[#0b1120]">
-        <div className="relative flex min-h-[600px] sm:min-h-[680px] w-full items-center">
+        <div className="relative flex min-h-[540px] sm:min-h-[680px] w-full items-center">
           {/* Full-Bleed Interactive LightTunnel Background */}
           <div className="absolute inset-0">
             <LightTunnel
@@ -161,7 +161,7 @@ export const HomePage: React.FC = () => {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1120]/88 via-[#0b1120]/45 to-transparent" />
 
           {/* Hero Copy & CTAs */}
-          <div className="pointer-events-none relative z-10 w-full px-6 pt-28 pb-20 sm:px-12 lg:px-16">
+          <div className="pointer-events-none relative z-10 w-full px-5 pt-24 pb-16 sm:px-12 sm:pt-28 sm:pb-20 lg:px-16">
             <div className="max-w-xl space-y-5">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
@@ -255,8 +255,8 @@ export const HomePage: React.FC = () => {
 
       {/* 2-- VIDYUTEK FRAMEWORK */}
       <section className="border-b border-[#0f172a]/12 bg-[#F4F7FA]">
-        <div className="w-full px-6 py-24 sm:px-12 lg:px-16">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="w-full px-5 py-16 sm:px-12 sm:py-24 lg:px-16">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 lg:items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-24 lg:pb-16">
               <SectionEyebrow index="2" label="VIDYUTEK FRAMEWORK" badge />
               <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-5xl">
@@ -275,16 +275,16 @@ export const HomePage: React.FC = () => {
                 Vidyutek delivers systems that enhance operations, decisions, and empower teams.
               </p>
             </div>
-            <div className="space-y-8 lg:col-span-7 lg:space-y-24 lg:pb-12">
+            <div className="space-y-10 pb-8 lg:col-span-7 lg:space-y-24 lg:pb-12">
               {VIDYUTEK_FRAMEWORK.map((layer, index) => {
                 const Icon = index === 0 ? Workflow : index === 1 ? Bot : ShieldCheck
                 return (
                   <div
                     key={layer.num}
                     style={{ zIndex: index + 1 }}
-                    className="lg:sticky lg:top-24 border border-[#0f172a]/15 bg-white shadow-[0_12px_36px_rgba(15, 23, 42,0.06)]"
+                    className="sticky top-20 sm:top-24 border border-[#0f172a]/15 bg-white shadow-[0_12px_36px_rgba(15, 23, 42,0.06)]"
                   >
-                    <div className="p-8 sm:p-10">
+                    <div className="p-6 sm:p-10">
                       <div className="flex items-center justify-between">
                         <span className="flex h-10 w-10 items-center justify-center bg-[#00dffc] text-[#0f172a]">
                           <Icon className="h-5 w-5" />
@@ -308,7 +308,7 @@ export const HomePage: React.FC = () => {
       {/* 3-- WHY VIDYUTEK */}
       <section className="border-b border-[#0f172a]/12 bg-white">
         <div className="w-full">
-          <div className="relative overflow-hidden bg-[#0b1120] px-6 py-20 text-white sm:px-12">
+          <div className="relative overflow-hidden bg-[#0b1120] px-5 py-16 text-white sm:px-12 sm:py-20">
             <div className="pointer-events-none absolute inset-0 opacity-75">
               <Ferrofluid
                 colors={['#ffffff', '#E0FBFF', '#00dffc']}
@@ -402,7 +402,7 @@ export const HomePage: React.FC = () => {
             seed={0}
           />
         </div>
-        <div className="relative z-10 w-full px-6 py-24 sm:px-12 lg:px-16">
+        <div className="relative z-10 w-full px-5 py-16 sm:px-12 sm:py-24 lg:px-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <Reveal>
               <SectionEyebrow index="7" label="INDUSTRY SOLUTIONS" />

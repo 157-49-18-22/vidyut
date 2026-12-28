@@ -56,16 +56,16 @@ export const Footer: React.FC = () => {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b1120]/75 via-[#0f172a]/55 to-[#0b1120]/90"
       />
 
-      <div className="relative z-10 w-full px-6 pt-20 pb-14 sm:px-12 lg:px-16">
+      <div className="relative z-10 w-full px-5 pt-16 pb-12 sm:px-12 sm:pt-20 sm:pb-14 lg:px-16">
         {/* Top Split: "Let's connect" + Frosted Glass Inquiry Card */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-10 lg:gap-12 lg:grid-cols-12 lg:items-center">
           {/* Left Hero Prompt */}
-          <div className="space-y-6 lg:col-span-5">
+          <div className="space-y-5 sm:space-y-6 lg:col-span-5">
             <Link to="/" className="inline-block">
               <VidyutekLogo className="h-8 w-8" showWordmark dark />
             </Link>
 
-            <h2 className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <h2 className="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
               Let&apos;s connect
             </h2>
 
@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
 
           {/* Right Frosted Glass Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-white/15 bg-[#0f172a]/55 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-9">
+            <div className="rounded-3xl border border-white/15 bg-[#0f172a]/55 p-5 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-9">
               {submitted ? (
                 <div className="flex min-h-[320px] flex-col items-center justify-center space-y-4 text-center">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#00dffc] text-[#0f172a]">

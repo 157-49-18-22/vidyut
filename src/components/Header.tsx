@@ -29,17 +29,20 @@ export const Header: React.FC = () => {
     >
       {/* Minimal Modern Floating Glass Bar (Balanced Width) */}
       <div
-        className={`pointer-events-auto mx-auto flex h-15 w-full max-w-4xl items-center justify-between gap-6 rounded-full border px-5 sm:px-7 lg:w-[780px] xl:w-[860px] transition-all duration-300 ${
+        className={`pointer-events-auto mx-auto flex h-14 sm:h-15 w-full max-w-4xl items-center justify-between gap-3 sm:gap-6 rounded-full border px-4 sm:px-7 lg:w-[780px] xl:w-[860px] transition-all duration-300 ${
           isOverDarkHero
             ? 'border-white/15 bg-white/[0.06] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.2)]'
             : 'border-[#0f172a]/10 bg-white/85 backdrop-blur-xl shadow-[0_8px_30px_rgba(15,23,42,0.06)]'
         }`}
       >
-        {/* Left: Real Logo + Wordmark */}
+        {/* Mobile Left Spacer to keep Logo centered on mobile */}
+        <div className="h-9 w-9 shrink-0 lg:hidden" aria-hidden="true" />
+
+        {/* Center on mobile / Left on desktop: Real Logo + Wordmark */}
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 transition-opacity hover:opacity-85"
+          className="flex shrink-0 items-center gap-2.5 rounded-full py-1 px-1 lg:pl-0 lg:pr-2 transition-opacity hover:opacity-85"
         >
           <img
             src="/logo.jpg"

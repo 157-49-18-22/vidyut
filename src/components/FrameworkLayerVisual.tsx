@@ -10,7 +10,7 @@ export const FrameworkLayerVisual: React.FC<{ index: number }> = ({ index }) => 
   if (index === 0) {
     // 01: Intelligent Operations — Live 3-Node Automated Workflow Pipeline
     return (
-      <div className="relative flex h-56 flex-col justify-between overflow-hidden border-t border-[#0f172a]/10 bg-[#0b1120] p-6 text-white sm:px-8">
+      <div className="relative flex min-h-[13rem] sm:h-56 flex-col justify-between overflow-hidden border-t border-[#0f172a]/10 bg-[#0b1120] p-4 sm:p-6 text-white sm:px-8">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -28,7 +28,7 @@ export const FrameworkLayerVisual: React.FC<{ index: number }> = ({ index }) => 
         </div>
 
         {/* 3 Connected Nodes with Flowing Cyan Packet */}
-        <div className="relative z-10 my-auto grid grid-cols-3 items-center gap-3">
+        <div className="relative z-10 my-auto grid grid-cols-3 items-center gap-2 sm:gap-3">
           {/* Animated Connector Track */}
           <div className="pointer-events-none absolute left-[16%] right-[16%] top-1/2 -z-10 h-[2px] -translate-y-1/2 bg-white/15">
             <motion.div
@@ -54,15 +54,15 @@ export const FrameworkLayerVisual: React.FC<{ index: number }> = ({ index }) => 
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="rounded-xl border border-white/15 bg-[#0f172a]/95 p-3 shadow-lg"
+                className="rounded-xl border border-white/15 bg-[#0f172a]/95 p-2 sm:p-3 shadow-lg"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] tracking-wider text-[#00dffc]">
+                  <span className="font-mono text-[8px] sm:text-[9px] tracking-wider text-[#00dffc]">
                     {node.label}
                   </span>
-                  <NodeIcon className="h-3.5 w-3.5 text-[#00dffc]" />
+                  <NodeIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#00dffc]" />
                 </div>
-                <div className="mt-1.5 text-xs font-semibold text-white">
+                <div className="mt-1 sm:mt-1.5 text-[10.5px] sm:text-xs font-semibold leading-tight text-white">
                   {node.title}
                 </div>
               </motion.div>
@@ -81,7 +81,7 @@ export const FrameworkLayerVisual: React.FC<{ index: number }> = ({ index }) => 
   if (index === 1) {
     // 02: Intelligent Decisions — Live Predictive Telemetry & Forecast Curve
     return (
-      <div className="relative flex h-56 flex-col justify-between overflow-hidden border-t border-[#0f172a]/10 bg-[#0b1120] p-6 text-white sm:px-8">
+      <div className="relative flex min-h-[13rem] sm:h-56 flex-col justify-between overflow-hidden border-t border-[#0f172a]/10 bg-[#0b1120] p-4 sm:p-6 text-white sm:px-8">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
